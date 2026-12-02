@@ -64,7 +64,7 @@ const var S = {
     "projSrc": "none", "projBpm": 0.0, "projKey": "", "projMode": "", "projKeySet": false, "posted": -1.0,
     "conformId": "", "confState": "", "confText": "", "confFor": "",
     "gateText": "", "memGb": -1, "genresFromServer": false, "scoreText": "",
-    "act": "", "actBody": {}, "postBody": {}, "confTarget": {}, "hint": {}, "dawHint": "", "bar1": true, "confBpm": {}, "stemKind": "", "polishOk": false, "polishWhy": "", "ab": {}, "abSide": "b", "needStems": false, "needConform": false, "needGenres": false, "postedKey": ""
+    "act": "", "actBody": {}, "postBody": {}, "confTarget": {}, "hint": {}, "dawHint": "", "bar1": true, "confBpm": {}, "stemKind": "", "stemEngine": "", "jobEngine": "sketch", "pendingEngine": "sketch", "talkInfo": "", "needVoices": false, "parked": "", "parkedEngine": "", "parkedState": "", "parkedLcd": "", "polishOk": false, "polishWhy": "", "ab": {}, "abSide": "b", "needStems": false, "needConform": false, "needGenres": false, "postedKey": ""
 };
 const var KEYS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 const var BARS = [4, 8, 12, 16];
@@ -107,8 +107,24 @@ const var PTR = {
     "BedKnob": [["OFF", "GENTLE", "HEAVY"], ["off", "gentle", "heavy"]],
     "TierKnob": [["REF", "LOUD", "PRO STEM"], ["ref", "loud", "pro_stem"]], "TightenKnob": [["OFF", "10 MS", "15 MS"], [0, 10, 15]],
     "DcwKnob": [["DEFAULT", "OFF", "THINK"], ["-", "off", "think"]], "CaptionKnob": [["PRESET", "CLEAN", "RAW"], ["-", true, false]],
-    "LangWordsKnob": [["AUTO", "ON", "OFF"], ["-", true, false]]
+    "LangWordsKnob": [["AUTO", "ON", "OFF"], ["-", true, false]],
+    // ENGINE (API.md "Engine TALK"): AI = the ACE-Step singer (engine sketch), TALK = the formant voice
+    "EngineKnob": [["AI", "TALK"], ["sketch", "talk"]],
+    "TalkVoiceKnob": [["UNIT-9", "TIN TENOR", "BASSLINE", "MAINFRAME", "PIXEL", "SUGAR WIRE", "CARIBE", "CHISPA", "GLASS KID",
+                       "VELVET", "SATIN", "CLOUD", "HUSH", "PHONK", "SOUNDCLASH", "TELEFONO"],
+                      ["unit9", "tin_tenor", "bassline_bot", "mainframe", "pixel_choir", "sugar_wire", "caribe_chip", "chispa", "glass_kid",
+                       "velvet", "satin", "cloud", "hush", "phonk_phantom", "soundclash", "telefono"]],
+    "TalkModeKnob": [["SUNG", "SPEAK"], ["sung", "speak"]],
+    "TalkMelKnob": [["DEFAULT", "LAST HOOK", "MIDI FILE"], ["default", "last", "file"]]
 };
+// full TALK voice names and groups for the LCD (replaced by GET /talk/voices/ when the app answers)
+const var TALK = {"names": ["UNIT-9", "TIN TENOR", "BASSLINE BOT", "MAINFRAME", "PIXEL CHOIR", "SUGAR WIRE", "CARIBE CHIP", "CHISPA", "GLASS KID",
+                            "VELVET", "SATIN", "CLOUD", "HUSH", "PHONK PHANTOM", "SOUNDCLASH", "TELEFONO"],
+                  "groups": ["ROBOTS", "ROBOTS", "ROBOTS", "ROBOTS", "8-BIT / CHIP", "8-BIT / CHIP", "8-BIT / CHIP", "8-BIT / CHIP", "8-BIT / CHIP",
+                             "CLEAN", "CLEAN", "CLEAN", "CHARACTER", "CHARACTER", "CHARACTER", "CHARACTER"],
+                  "fromServer": false};
+// TALK has no tune, ARC or COMP x2 (a 422 when on): these rack controls are greyed and never sent on TALK
+const var TALK_OFF = ["TuneModeKnob", "TuneKnob", "RetuneKnob", "ArcBtn", "CompBtn"];
 const var STEP_IDS = ["FamilyKnob", "GenreKnob", "SeedsKnob"];     // stepped, no printed option
 
 // ============================================================================
@@ -256,6 +272,7 @@ knobLaf.loadImage("{PROJECT_FOLDER}vm_collet_s_2x.png", "clS");      // 80 px fr
 knobLaf.loadImage("{PROJECT_FOLDER}vm_ptr_l_2x.png", "ptrL");        // 96 px frames, 61 angles -150..+150 at 5 deg
 knobLaf.registerFunction("drawRotarySlider", function(g, obj)
 {
+    if (!obj.enabled) g.setOpacity(0.35);       // greyed: not used by the selected ENGINE
     var w = obj.area[2];
     var cx = w / 2.0;
     var cy = 32.0;
@@ -327,6 +344,7 @@ knobLaf.registerFunction("drawRotarySlider", function(g, obj)
 });
 knobLaf.registerFunction("drawToggleButton", function(g, obj)
 {
+    if (!obj.enabled) g.setOpacity(0.35);
     drawSlimLit(g, [1, 1, obj.area[2] - 2, obj.area[3] - 2], obj.text, obj.value > 0.5, obj.over);
 });
 
@@ -403,6 +421,13 @@ const var BarsKnob = addKnob("BarsKnob", "BARS", 652, 50, 0, 4, 0, 1, "Core");
 const var FamilyKnob = addKnob("FamilyKnob", "FAMILY", 400, 140, 0, 5, 0, 1, "Core");      // REGGAETON first
 const var GenreKnob = addKnob("GenreKnob", "GENRE", 462, 140, 0, 7, 0, 1, "Core");
 const var SeedsKnob = addKnob("SeedsKnob", "TAKES", 676, 140, 1, 8, 4, 1, "Core");
+const var EngineKnob = addKnob("EngineKnob", "ENGINE", 328, 56, 0, 1, 0, 1, "Core");
+const var TalkVoiceKnob = addKnob("TalkVoiceKnob", "TALK VOICE", 328, 120, 0, 15, 0, 1, "Core");
+const var TalkModeKnob = addKnob("TalkModeKnob", "MODE", 530, 140, 0, 1, 0, 1, "Core");
+const var TalkMelKnob = addKnob("TalkMelKnob", "MELODY", 676, 140, 0, 2, 0, 1, "Core");
+// MELODY MIDI FILE: the chosen .mid path (sent as melody.midi_path; the plugin never sends MIDI bytes)
+const var TalkMidi = Content.addLabel("TalkMidi", 0, 0);
+Content.setPropertiesFromJSON("TalkMidi", {"saveInPreset": true, "visible": false, "width": 1, "height": 1, "editable": false, "text": ""});
 FamilyKnob.set("saveInPreset", false);         // the choice is kept by id in GenreSel (lists can change order)
 GenreKnob.set("saveInPreset", false);
 const var GenreSel = Content.addLabel("GenreSel", 0, 0);
@@ -472,6 +497,94 @@ BarsKnob.setControlCallback(onCoreKnob);
 SeedsKnob.setControlCallback(onCoreKnob);
 LangKnob.setControlCallback(onCoreKnob);
 VoiceKnob.setControlCallback(onCoreKnob);
+EngineKnob.setControlCallback(onEngine);
+TalkVoiceKnob.setControlCallback(onTalkVoice);
+TalkModeKnob.setControlCallback(onTalkMode);
+TalkMelKnob.setControlCallback(onTalkMel);
+
+inline function talkOn()
+{
+    return Math.round(EngineKnob.getValue()) == 1;
+}
+
+inline function talkMode()
+{
+    return PTR.TalkModeKnob[1][Math.round(TalkModeKnob.getValue())];
+}
+
+// AI controls give way to the TALK ones on TALK; KEY, SCALE, BARS, BPM sync, GENRE and MIX stay live
+inline function applyEngineView()
+{
+    local t = talkOn();
+    local i = 0;
+    VoiceKnob.set("visible", !t);
+    SeedsKnob.set("visible", !t);
+    TalkVoiceKnob.set("visible", t);
+    TalkModeKnob.set("visible", t);
+    TalkMelKnob.set("visible", t);
+    TalkMelKnob.set("enabled", talkMode() == "sung");
+    for (i = 0; i < TALK_OFF.length; i++)
+    {
+        if (isDefined(RKC[TALK_OFF[i]])) RKC[TALK_OFF[i]].set("enabled", !t);
+        if (isDefined(RBC[TALK_OFF[i]])) RBC[TALK_OFF[i]].set("enabled", !t);
+    }
+    Core.repaint();
+}
+
+inline function onEngine(component, value)
+{
+    applyEngineView();
+}
+
+inline function onTalkVoice(component, value)
+{
+    local k = Math.round(value);
+    if (S.tick > 4 && !jobBusy() && k < TALK.names.length) S.lcd = "TALK " + TALK.names[k] + "  " + TALK.groups[k];
+    Core.repaint();
+}
+
+inline function onTalkMode(component, value)
+{
+    applyEngineView();
+}
+
+inline function midiFolder()
+{
+    local home = FileSystem.getFolder(FileSystem.UserHome);
+    local mf = home.getChildFile("Music/SweetMelody/MIDI");
+    local sm = home.getChildFile("Music/SweetMelody");
+    if (!mf.isDirectory() && sm.isDirectory()) sm.createDirectory("MIDI");
+    return mf;
+}
+
+// MIDI FILE: pick a .mid in ~/Music/SweetMelody/MIDI (or a hook folder); the app reads no other folder
+inline function pickMidi()
+{
+    local mf = midiFolder();
+    FileSystem.browse(mf.isDirectory() ? mf : FileSystem.getFolder(FileSystem.UserHome), false, "*.mid;*.midi", function(target)
+    {
+        var home = FileSystem.getFolder(FileSystem.UserHome);
+        if (target.isChildOf(home.getChildFile("Music/SweetMelody/MIDI"), true) || target.isChildOf(home.getChildFile("Music/SweetMelody/Hooks"), true))
+        {
+            TalkMidi.setValue(target.toString(0));
+            S.msg = "MELODY " + target.toString(3);
+        }
+        else S.msg = "Pick a .mid inside ~/Music/SweetMelody/MIDI: the app reads only that folder and the hook folders.";
+        Core.repaint();
+    });
+}
+
+inline function onTalkMel(component, value)
+{
+    // only a user turn opens the file browser (not the restore of a saved Set)
+    if (Math.round(value) == 2 && S.tick > 4) pickMidi();
+    Core.repaint();
+}
+
+inline function shortVoice(name)
+{
+    return name.length <= 10 ? name : name.split(" ")[0];
+}
 
 inline function jobBusy()
 {
@@ -574,7 +687,7 @@ Core.setPaintRoutine(function(g)
     }
     g.setColour(T.faint);
     g.setFont(T.FONT, 9);
-    g.drawAlignedText(S.online && !S.warm ? "The engine loads on the first render (about a minute)." : "AI VOCAL. The engine runs in the Hook Lab app, not here.", [400, 28, 278, 10], "left");
+    g.drawAlignedText(talkOn() ? "TALK: formant voice in the app, no AI model, seconds per hook." : (S.online && !S.warm ? "The engine loads on the first render (about a minute)." : "AI VOCAL. The engine runs in the Hook Lab app, not here."), [400, 28, 278, 10], "left");
     drawLit(g, [682, 8, 56, 30], S.expanded ? "COMPACT" : "EXPAND", S.expanded, hv == "view");
 
     // lyric sheet
@@ -605,14 +718,14 @@ Core.setPaintRoutine(function(g)
 
     // genre family -> genre, INTENSE, MATCH DAW
     drawLed(g, [400, 210, 336, 24], curFamily().label + " / " + gn[1], T.ALPHA, 9);
-    drawLit(g, [530, 148, 64, 40], "INTENSE", S.intense, hv == "intense");
+    if (!talkOn()) drawLit(g, [530, 148, 64, 40], "INTENSE", S.intense, hv == "intense");     // MODE sits here on TALK
     drawLit(g, [604, 148, 64, 40], "MATCH DAW", S.match, hv == "match");
     g.setColour(T.faint);
     g.setFont(T.FONT, 9);
     g.drawAlignedText(S.genresFromServer ? "genres from the engine" : "built-in genre list", [400, 236, 200, 12], "left");
 
     // render row: RENDER (or CANCEL while busy), job LCD, progress, message line
-    var busy = jobBusy();
+    var busy = jobBusy() && !talkOver();
     drawPush(g, 12, 254, 28, hv == "render", false, S.online);
     g.setColour(T.txt);
     g.setFontWithSpacing(T.FONT, 9, 0.08);
@@ -627,6 +740,7 @@ Core.setPaintRoutine(function(g)
     g.setFont(T.FONT, 9);
     var line2 = S.msg;
     if (S.confText != "") line2 = S.confText + (line2 != "" ? "   " + line2 : "");
+    if (S.parked != "") line2 = (S.parkedEngine == "talk" ? "TALK HOOK " : "AI HOOK ") + S.parkedLcd + (parkedBusy() ? "" : ": click the display to show it") + (line2 != "" ? "   " + line2 : "");
     g.drawAlignedText(line2, [68, 285, 668, 12], "left");
 
     // takes: kept take first; click plays its dry take, drag it into the DAW
@@ -720,7 +834,8 @@ inline function hitCore(x, y)
     if (x >= 682 && x < 738 && y >= 8 && y < 38) return "view";
     if (!S.online && x >= 298 && x < 324 && y >= 9 && y < 35) return "start";
     if (x >= 400 && x < 456 && y >= 88 && y < 118) return "sync";
-    if (x >= 530 && x < 594 && y >= 148 && y < 188) return "intense";
+    if (!talkOn() && x >= 530 && x < 594 && y >= 148 && y < 188) return "intense";
+    if (x >= 68 && x < 488 && y >= 254 && y < 284) return "lcd";
     if (x >= 604 && x < 668 && y >= 148 && y < 188) return "match";
     if (x >= 8 && x < 44 && y >= 250 && y < 286) return "render";
     for (k = 0; k < 4; k++)
@@ -754,9 +869,10 @@ Core.setMouseCallback(function(event)
         else if (h == "match") { S.match = !S.match; S.conf = {}; S.confText = ""; S.needConform = S.match; this.repaint(); }
         else if (h == "render" && S.online)
         {
-            if (jobBusy()) cancelJob();
+            if (jobBusy() && !talkOver()) cancelJob();
             else submitRender();
         }
+        else if (h == "lcd" && S.parked != "" && !jobBusy()) swapParked();
         else if (h.indexOf("take") == 0) toggleTake(parseInt(h.substring(4, 5)));
         else if (h == "abA") playAB("a");
         else if (h == "abB") playAB("b");
@@ -958,8 +1074,9 @@ Qa.setPaintRoutine(function(g)
         var ln = S.lines[i];
         g.setColour(ln.fix ? T.cardRed : T.cardInk);
         g.drawAlignedText((i + 1) + "  " + ln.heard, [308, 41 + i * 18, 186, 14], "left");
-        g.drawAlignedText(ln.ler >= 0 ? Math.round(ln.ler * 100) + "%" : "--", [494, 41 + i * 18, 40, 14], "left");
-        drawKey(g, fixRect(i), "FIX", hv == "fix" + i, canRework());
+        if (ln.exact == 0) g.setColour(T.cardRed);
+        g.drawAlignedText(ln.exact >= 0 ? (ln.exact == 1 ? "EXACT" : "DIFF") : (ln.ler >= 0 ? Math.round(ln.ler * 100) + "%" : "--"), [494, 41 + i * 18, 40, 14], "left");
+        drawKey(g, fixRect(i), "FIX", hv == "fix" + i, canAce());
     }
     if (S.lines.length == 0)
     {
@@ -969,14 +1086,19 @@ Qa.setPaintRoutine(function(g)
     for (i = 0; i < QA_ACT.length; i++)
     {
         var qa = QA_ACT[i];
-        var en = qa[0] == "cancel" ? jobBusy() : (qa[0] == "release" ? S.online && !jobBusy() : (qa[0] == "polish" ? canPolish() : canRework()));
+        var en = qa[0] == "cancel" ? jobBusy() : (qa[0] == "release" ? S.online && !jobBusy() : (qa[0] == "polish" ? canPolish() : (qa[0] == "score" ? canRework() : canAce())));
         drawKey(g, [qa[2], 202, qa[0] == "release" ? 114 : 78, 20], qa[1], hv == qa[0], en);
     }
     drawCard(g, [12, 230, 568, 74]);
     g.setColour(T.cardInk);
     g.setFont(T.TYPE, 10);
     var info = "JOB " + (S.job == "" ? "-" : S.job + "  " + S.kind + "  " + S.preset) + "   " + S.lcd;
-    info = info + "\nKEPT LER " + (S.ler >= 0 ? Math.round(S.ler * 100) + "%" : "--") + "   WORST LINE " + (S.worst >= 0 ? Math.round(S.worst * 100) + "%" : "--") + "   E " + (S.E >= 0 ? Engine.doubleToString(S.E, 2) : "--") + "   " + S.timing;
+    var nEx = 0;
+    for (i = 0; i < S.lines.length; i++) if (S.lines[i].exact == 1) nEx = nEx + 1;
+    if (S.jobEngine == "talk" || S.stemEngine == "talk")
+        info = info + "\nTALK " + S.talkInfo + "   EXACT " + nEx + " / " + S.lines.length + " LINES   " + S.timing;
+    else
+        info = info + "\nKEPT LER " + (S.ler >= 0 ? Math.round(S.ler * 100) + "%" : "--") + "   WORST LINE " + (S.worst >= 0 ? Math.round(S.worst * 100) + "%" : "--") + "   E " + (S.E >= 0 ? Engine.doubleToString(S.E, 2) : "--") + "   " + S.timing;
     info = info + "\n" + (S.folder == "" ? "FOLDER -" : S.folder);
     info = info + "\n" + (S.scoreText != "" ? S.scoreText : (S.exportOk ? "Stems OK for stem export." : "LEAD has Core Library breaths printed in: not for stem export."));
     g.drawFittedText(info, [20, 234, 552, 66], "topLeft", 4, 0.9);
@@ -997,9 +1119,9 @@ Qa.setMouseCallback(function(event)
     var h = hitQa(event.x, event.y);
     if (event.clicked)
     {
-        if (h.indexOf("fix") == 0 && canRework()) fixLine(parseInt(h.substring(3, 4)) + 1);
-        else if (h == "lock" && canRework()) lockJob(false);
-        else if (h == "counter" && canRework()) lockJob(true);
+        if (h.indexOf("fix") == 0 && canAce()) fixLine(parseInt(h.substring(3, 4)) + 1);
+        else if (h == "lock" && canAce()) lockJob(false);
+        else if (h == "counter" && canAce()) lockJob(true);
         else if (h == "score" && canRework()) scoreJob();
         else if (h == "polish" && canPolish()) polishJob();
         else if (h == "release" && S.online && !jobBusy()) releaseEngine();
@@ -1100,12 +1222,13 @@ inline function buildJob()
     local fam = curFamily();
     local seeds = Math.round(SeedsKnob.getValue());
     if (fam.id != "rnb_soul") seeds = Math.min(4, seeds);        // 1-8 only on the R&B / SOUL presets
+    local talk = talkOn();
     local job = {
         "lines": lyricLines(),
         "family": fam.id,
-        "genre": gn[0],
-        "n_seeds": seeds
+        "genre": gn[0]
     };
+    if (!talk) job.n_seeds = seeds;       // TALK sings one exact take
     // only what the user set (or the DAW sync) goes out: the genre preset fills the rest
     local kv = PTR.KeyKnob[1][Math.round(KeyKnob.getValue())];
     local sv = PTR.ScaleKnob[1][Math.round(ScaleKnob.getValue())];
@@ -1117,11 +1240,12 @@ inline function buildJob()
     local i = 0;
     local v = 0;
     local voice = PTR.VoiceKnob[1][Math.round(VoiceKnob.getValue())];
-    if (voice != "-") job.voice = voice;
-    if (S.intense) job.intense = true;
+    if (!talk && voice != "-") job.voice = voice;          // on TALK the voice preset picks the side
+    if (!talk && S.intense) job.intense = true;
     for (i = 0; i < RK.length; i++)
     {
         if (!rackOn(RK[i][10])) continue;
+        if (talk && TALK_OFF.indexOf(RK[i][0]) >= 0) continue;
         v = rackValue(RK[i]);
         if (("" + v) == "-") continue;
         setPath(job, RK[i][9], v);
@@ -1129,9 +1253,24 @@ inline function buildJob()
     for (i = 0; i < RB.length; i++)
     {
         if (!rackOn(RB[i][7])) continue;
+        if (talk && TALK_OFF.indexOf(RB[i][0]) >= 0) continue;
         setPath(job, RB[i][6], RBC[RB[i][0]].getValue() > 0.5 ? RB[i][9] : RB[i][8]);
     }
     if (isDefined(job.arc) && job.arc == true) job.comp_x2 = true;     // ARC without COMP x2 is a 422
+    if (talk)
+    {
+        // API.md "Engine TALK": voice + mode; the melody is the default tune, the hook on screen
+        // (LAST HOOK) or a .mid path (MIDI FILE); speak mode talks the lines
+        local mode = talkMode();
+        local mel = PTR.TalkMelKnob[1][Math.round(TalkMelKnob.getValue())];
+        local mp = "" + TalkMidi.getValue();
+        job.engine = "talk";
+        job.talk = {"voice": PTR.TalkVoiceKnob[1][Math.round(TalkVoiceKnob.getValue())], "mode": mode};
+        if (mode == "speak") job.melody = {"source": "speak"};
+        else if (mel == "last" && S.stemJob != "") job.melody = {"source": "job", "job": S.stemJob};
+        else if (mel == "file" && mp != "") job.melody = {"source": "midi", "midi_path": mp};
+        else job.melody = {"source": "default"};
+    }
     return job;
 }
 
@@ -1170,6 +1309,8 @@ inline function clearResults()
     S.E = -1;
     S.timing = "";
     S.stemKind = "";
+    S.stemEngine = "";
+    S.talkInfo = "";
     S.polishOk = false;
     S.polishWhy = "";
     S.ab = {};
@@ -1184,6 +1325,7 @@ inline function startedJob(status, response, kind)
         S.jstate = isDefined(response.state) ? "" + response.state : "queued";
         S.lcd = isDefined(response.lcd) ? "" + response.lcd : "QUEUED";
         S.kind = kind;
+        S.jobEngine = kind == "render" ? S.pendingEngine : "sketch";
         S.msg = isDefined(response.warnings) && response.warnings.length > 0 ? "" + response.warnings[0] : "";
     }
     else
@@ -1228,6 +1370,16 @@ inline function submitRender()
     local job = buildJob();
     if (job.lines.length == 0) { S.lcd = "NO LYRICS"; S.msg = "Type at least one sung line."; Core.repaint(); return; }
     stopPlay();
+    if (talkOver())
+    {
+        // TALK runs in its own light lane: the AI job keeps singing, parked, and shows on line 2
+        S.parked = S.job;
+        S.parkedEngine = S.jobEngine;
+        S.parkedState = S.jstate;
+        S.parkedLcd = S.lcd;
+    }
+    else if (!talkOn()) S.parked = "";
+    S.pendingEngine = talkOn() ? "talk" : "sketch";
     clearResults();
     S.job = "";
     S.jstate = "queued";
@@ -1237,6 +1389,53 @@ inline function submitRender()
     S.preset = curGenre()[0];
     queueAct("render", job);
     Core.repaint();
+}
+
+// TALK can start while an AI job is still singing (its own lane): RENDER renders instead of cancelling
+inline function talkOver()
+{
+    return talkOn() && jobBusy() && S.jobEngine != "talk";
+}
+
+inline function parkedBusy()
+{
+    return S.parked != "" && (S.parkedState == "queued" || S.parkedState == "running" || S.parkedState == "");
+}
+
+// click the display: show the parked hook (the one on screen is parked in its place)
+inline function swapParked()
+{
+    local other = S.job;
+    local otherEng = S.jobEngine;
+    local otherState = S.jstate;
+    local otherLcd = S.lcd;
+    stopPlay();
+    clearResults();
+    S.job = S.parked;
+    S.jobEngine = S.parkedEngine;
+    S.parked = other;
+    S.parkedEngine = otherEng;
+    S.parkedState = otherState;
+    S.parkedLcd = otherLcd;
+    S.jstate = "queued";          // polled once, then its stems are fetched
+    S.lcd = "LOADING";
+    S.stemsFor = "";
+    Core.repaint();
+    Qa.repaint();
+}
+
+inline function pollParked()
+{
+    fly("parked");
+    Server.callWithGET("/status/" + S.parked, {}, function(status, s)
+    {
+        land();
+        if (status == 404) { S.parked = ""; Core.repaint(); return; }
+        if (status != 200) return;
+        S.parkedState = "" + s.state;
+        S.parkedLcd = isDefined(s.lcd) ? "" + s.lcd : S.parkedState.toUpperCase();
+        Core.repaint();
+    });
 }
 
 inline function fixLine(n)
@@ -1257,6 +1456,12 @@ inline function canRework()
     return S.online && S.stemJob != "" && !jobBusy() && S.stemKind != "polish";
 }
 
+// FIX LINE, LOCK, COUNTER and POLISH are AI-singer (ACE-Step) features: off on a TALK hook
+inline function canAce()
+{
+    return canRework() && S.stemEngine != "talk";
+}
+
 inline function polishShown()
 {
     return S.stemJob != "" && (S.stemKind == "render" || S.stemKind == "lock");
@@ -1264,7 +1469,7 @@ inline function polishShown()
 
 inline function canPolish()
 {
-    return polishShown() && S.polishOk && canRework();
+    return polishShown() && S.polishOk && canAce();
 }
 
 inline function polishJob()
@@ -1360,8 +1565,9 @@ inline function applyQa(q)
         for (i = 0; i < q.lines.length; i++)
         {
             local ln = q.lines[i];
-            S.lines.push({"heard": isDefined(ln.heard) ? "" + ln.heard : (isDefined(ln.typed) ? "" + ln.typed : ""),
-                          "ler": isDefined(ln.ler) ? ln.ler : -1, "fix": isDefined(ln.fix) && ln.fix == true});
+            S.lines.push({"heard": isDefined(ln.heard) ? "" + ln.heard : (isDefined(ln.sung) ? "" + ln.sung : (isDefined(ln.typed) ? "" + ln.typed : "")),
+                          "ler": isDefined(ln.ler) ? ln.ler : -1, "fix": isDefined(ln.fix) && ln.fix == true,
+                          "exact": isDefined(ln.exact) ? (ln.exact == true ? 1 : 0) : -1});
         }
     }
     S.ler = isDefined(q.ler) ? q.ler : -1;
@@ -1412,6 +1618,7 @@ inline function applyStems(r)
     if (isDefined(r.disclosure)) S.disclosure = "" + r.disclosure;
     S.outTier = isDefined(r.out_tier) ? "" + r.out_tier : "";
     S.stemKind = isDefined(r.kind) ? "" + r.kind : "";
+    S.stemEngine = isDefined(r.engine) ? "" + r.engine : "sketch";
     S.polishOk = isDefined(r.polish_ok) && r.polish_ok.ok == true;
     S.polishWhy = isDefined(r.polish_ok) && isDefined(r.polish_ok.why) ? "" + r.polish_ok.why : "";
     if (S.playing == "ab") stopPlay();
@@ -1697,6 +1904,8 @@ inline function applyStatus(s)
     S.stage = isDefined(s.stage) ? "" + s.stage : "";
     S.pct = isDefined(s.pct) ? s.pct : 0;
     S.kind = isDefined(s.kind) ? "" + s.kind : S.kind;
+    if (isDefined(s.engine)) S.jobEngine = "" + s.engine;
+    if (isDefined(s.talk) && isDefined(s.talk.voice_name)) S.talkInfo = ("" + s.talk.voice_name).toUpperCase() + (isDefined(s.talk.mode) ? " " + ("" + s.talk.mode).toUpperCase() : "");
     if (isDefined(s.preset)) S.preset = "" + s.preset;
     if (isDefined(s.error)) S.msg = "" + s.error;
     else if (isDefined(s.message)) S.msg = "" + s.message;
@@ -1725,7 +1934,7 @@ inline function pollHealth()
             if (on) S.starting = false;
             if (!on && !jobBusy()) S.lcd = "OFFLINE";
             if (on && (S.lcd == "OFFLINE" || S.lcd == "READY")) S.lcd = "READY";
-            if (first) S.needGenres = true;
+            if (first) { S.needGenres = true; S.needVoices = true; }
             Core.repaint();
         }
     });
@@ -1799,9 +2008,11 @@ Clock.setTimerCallback(function()
     else if (S.needStems && S.online) fetchStems();
     else if (S.needConform && S.online) conformAll();
     else if (S.needGenres && S.online) loadGenres();
+    else if (S.needVoices && S.online) loadTalkVoices();
     else if (ph == 0) pollHealth();
     else if (!S.online) return;
     else if (ph == 2) { if (projectPostDue()) postProject(); else pollProject(); }
+    else if (ph == 3 && parkedBusy()) pollParked();
     else if (jobBusy()) pollStatus();
     else if (S.conformId != "") pollConform();
 });
@@ -1842,10 +2053,50 @@ inline function loadGenres()
     });
 }
 
+// GET /talk/voices/: the 16 TALK presets in group order (the knob keeps its voice by id)
+inline function loadTalkVoices()
+{
+    S.needVoices = false;
+    fly("voices");
+    Server.callWithGET("/talk/voices/", {}, function(status, r)
+    {
+        land();
+        if (status != 200 || !isDefined(r.groups)) return;
+        var ids = [];
+        var shorts = [];
+        var names = [];
+        var groups = [];
+        var a = 0;
+        var b = 0;
+        for (a = 0; a < r.groups.length; a++)
+        {
+            for (b = 0; b < r.groups[a].voices.length; b++)
+            {
+                var v = r.groups[a].voices[b];
+                var nm = ("" + v.name).toUpperCase();
+                ids.push("" + v.id);
+                names.push(nm);
+                shorts.push(shortVoice(nm));
+                groups.push(("" + r.groups[a].label).toUpperCase());
+            }
+        }
+        if (ids.length == 0) return;
+        var keep = PTR.TalkVoiceKnob[1][Math.round(TalkVoiceKnob.getValue())];
+        PTR.TalkVoiceKnob = [shorts, ids];
+        TALK.names = names;
+        TALK.groups = groups;
+        TALK.fromServer = true;
+        TalkVoiceKnob.set("max", ids.length - 1);
+        TalkVoiceKnob.setValue(Math.max(0, ids.indexOf(keep)));
+        Core.repaint();
+    });
+}
+
 // ============================================================================
 // STARTUP + SELF-TEST
 // ============================================================================
 selectGenreById("reggaeton", "reggaeton");
+applyEngineView();
 
 inline function selfTest()
 {
@@ -1882,6 +2133,44 @@ inline function selfTest()
     if (curGenre()[0] != "soul_night" || buildJob().n_seeds != 8 || GenSelOk() != "rnb_soul|soul_night") { ok = false; Console.print("HL selftest R&B seeds / genre by id"); }
     SeedsKnob.setValue(4);
     selectGenreById("reggaeton", "reggaeton");
+    // ENGINE TALK (API.md "Engine TALK"): talk {voice, mode} + melody; no seeds / voice / intense / arc / comp / tune
+    EngineKnob.setValue(1);
+    applyEngineView();
+    TalkVoiceKnob.setValue(6);
+    TalkModeKnob.setValue(0);
+    TalkMelKnob.setValue(0);
+    VoiceKnob.setValue(2);
+    S.intense = true;
+    RMC.perf.setValue(1);
+    RMC.voice.setValue(1);
+    RBC.ArcBtn.setValue(1);
+    j = buildJob();
+    if (j.engine != "talk" || j.talk.voice != "caribe_chip" || j.talk.mode != "sung" || j.melody.source != "default" || isDefined(j.n_seeds) || isDefined(j.voice) || isDefined(j.intense)
+        || isDefined(j.arc) || isDefined(j.comp_x2) || isDefined(j.expr.tune) || isDefined(j.expr.tune_mode) || isDefined(j.expr.retune_ms) || !isDefined(j.expr.vib_rate))
+        { ok = false; Console.print("HL selftest TALK job " + JSON.stringify(j)); }
+    if (VoiceKnob.get("visible") || SeedsKnob.get("visible") || !TalkVoiceKnob.get("visible") || !TalkMelKnob.get("visible") || RKC.TuneKnob.get("enabled") || RBC.CompBtn.get("enabled") || hitCore(540, 160) == "intense")
+        { ok = false; Console.print("HL selftest TALK view"); }
+    S.stemJob = "hook1";
+    TalkMelKnob.setValue(1);
+    if (buildJob().melody.source != "job" || buildJob().melody.job != "hook1") { ok = false; Console.print("HL selftest TALK LAST HOOK"); }
+    TalkMidi.setValue("/Users/x/Music/SweetMelody/MIDI/a.mid");
+    TalkMelKnob.setValue(2);
+    if (buildJob().melody.source != "midi" || buildJob().melody.midi_path != "/Users/x/Music/SweetMelody/MIDI/a.mid" || isDefined(buildJob().melody.midi_b64)) { ok = false; Console.print("HL selftest TALK MIDI FILE"); }
+    TalkModeKnob.setValue(1);
+    applyEngineView();
+    if (buildJob().melody.source != "speak" || buildJob().talk.mode != "speak" || TalkMelKnob.get("enabled")) { ok = false; Console.print("HL selftest TALK SPEAK"); }
+    TalkModeKnob.setValue(0);
+    TalkMelKnob.setValue(0);
+    TalkMidi.setValue("");
+    S.stemJob = "";
+    RMC.perf.setValue(0);
+    RMC.voice.setValue(0);
+    RBC.ArcBtn.setValue(0);
+    EngineKnob.setValue(0);
+    applyEngineView();
+    VoiceKnob.setValue(0);
+    S.intense = false;
+    if (isDefined(buildJob().engine) || buildJob().n_seeds != 4 || !VoiceKnob.get("visible") || !RKC.TuneKnob.get("enabled")) { ok = false; Console.print("HL selftest back to AI"); }
     // a done job: /status/ qa and /stems/ shapes from API.md sections 3 and 7
     applyQa({"best_seed": 203, "ler": 0.18, "worst_line_ler": 0.4, "E": 0.6, "stem_export_ok": false,
              "lines": [{"typed": "a", "heard": "a", "ler": 0.0, "fix": false}, {"typed": "b", "heard": "be", "ler": 0.4, "fix": true}],
@@ -1938,6 +2227,40 @@ inline function selfTest()
     S.online = false;
     S.jstate = "";
     S.job = "testjob";        // the job the MEM WAIT check below polls
+    // a TALK hook: EXACT per line, no ACE reworks (SCORE stays), TALK info; RENDER on TALK parks a singing AI job
+    S.online = true;
+    S.jstate = "done";
+    S.job = "talkjob";
+    applyStatus({"state": "done", "lcd": "DONE TALK", "engine": "talk", "talk": {"voice": "unit9", "voice_name": "UNIT-9", "mode": "sung"},
+                 "qa": {"engine": "talk", "exact": true, "lines": [{"line": 1, "typed": "dime", "sung": "dime", "exact": true, "fix": false},
+                                                                    {"line": 2, "typed": "ya", "sung": "ja", "exact": false, "fix": false}]}});
+    applyStems({"ready": true, "kind": "render", "engine": "talk", "exact_lyrics": true, "files": {"lead": "/tmp/t/lead.wav"}, "stems": {},
+                "disclosure": "synthetic voice (formant synthesis, no AI model)", "polish": null, "polish_takes": [], "polish_ok": {"ok": false, "why": "sung by TALK"}});
+    if (S.jobEngine != "talk" || S.stemEngine != "talk" || S.lines[0].exact != 1 || S.lines[1].exact != 0 || S.lines[0].heard != "dime" || S.talkInfo != "UNIT-9 SUNG"
+        || canAce() || canPolish() || !canRework() || S.disclosure.indexOf("formant") < 0) { ok = false; Console.print("HL selftest TALK hook"); }
+    S.needStems = false;
+    S.job = "aijob";
+    S.jstate = "running";
+    S.jobEngine = "sketch";
+    S.lcd = "SKETCH 42%";
+    EngineKnob.setValue(1);
+    Lyrics.set("text", "dime");
+    if (!talkOver() || hitCore(20, 260) != "render") { ok = false; Console.print("HL selftest TALK over AI"); }
+    submitRender();
+    if (S.parked != "aijob" || S.parkedEngine != "sketch" || S.job != "" || S.pendingEngine != "talk" || S.act != "render" || !isDefined(S.actBody.talk)) { ok = false; Console.print("HL selftest TALK parks the AI job"); }
+    S.act = "";
+    S.job = "talk2";
+    S.jstate = "done";
+    S.jobEngine = "talk";
+    swapParked();
+    if (S.job != "aijob" || S.jobEngine != "sketch" || S.parked != "talk2" || S.parkedEngine != "talk" || !jobBusy() || S.stemsFor != "") { ok = false; Console.print("HL selftest swap parked"); }
+    S.parked = "";
+    EngineKnob.setValue(0);
+    applyEngineView();
+    Lyrics.set("text", "[Chorus]\nDime si tu me quieres (dime)\n[en] say it one more time");
+    S.online = false;
+    S.jstate = "";
+    S.job = "testjob";
     applyStatus({"state": "running", "stage": "memory", "pct": 1, "lcd": "MEM WAIT 1%", "message": "waiting for memory: close heavy apps"});
     S.online = true;
     if (S.lcd != "MEM WAIT 1%" || engineText() != "MEM WAIT" || S.msg.indexOf("heavy apps") < 0) { ok = false; Console.print("HL selftest MEM WAIT"); }

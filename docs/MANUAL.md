@@ -353,6 +353,14 @@ sends one request at a time: it checks the app every 2 seconds and a running job
 2. Pick **FAMILY** and **GENRE** (REGGAETON is the first family; the list comes from the app when it is
    online). Set **KEY**, **SCALE**, **BARS**, **VOICE**, **LANG** and **TAKES**. KEY, SCALE and BARS start on
    PRESET: the job leaves them out and the genre preset fills them.
+   **ENGINE** (above VOICE) picks the singer: **AI** (the ACE-Step singer, as above) or **TALK** (the app's
+   own formant voice: robots, 8-bit chip voices, clean and character voices; no AI model, every word sung
+   exactly as typed, a hook in a few seconds). On TALK, **TALK VOICE** replaces VOICE (16 presets: the
+   display shows the full name and group as you turn), **MODE** (SUNG or SPEAK) sits where INTENSE was and
+   **MELODY** replaces TAKES: DEFAULT (a tune made from the lyric), LAST HOOK (sings the new lines on the
+   tune of the hook on screen) or MIDI FILE (a `.mid` you pick in `~/Music/SweetMelody/MIDI`; the folder is
+   made for you). TUNE, TUNE MODE, RETUNE, ARC and COMP X2 grey out; KEY, SCALE, BARS, the BPM sync, GENRE
+   and the MIX racks still apply. TALK speaks English and Spanish.
 3. **SYNC LIVE** (lit): the BPM comes from your project. The text beside it says where from: LIVE KEY (the
    Live bridge), HOST TEMPO (this plugin tells the app Live's tempo) or MANUAL (no project known). MATCH DAW
    also sends the project tempo; with both unlit, or no project tempo known, the job sends no BPM and the
@@ -377,6 +385,12 @@ sends one request at a time: it checks the app every 2 seconds and a running job
   to play both in sync and hear that side; click the other to switch without a restart, the same one
   again to stop. Drag A or B to drop that take; the LEAD tile now drags the polished lead. FIX, LOCK,
   COUNTER, SCORE and POLISH are not offered on a polished job: run them on the original.
+- **A TALK hook** shows **DONE TALK**; the TAKES / LINES desk lists each line with **EXACT** (or a red
+  **DIFF**) instead of a percentage, and the stems carry the disclosure "synthetic voice (formant
+  synthesis, no AI model)". FIX, LOCK, COUNTER and POLISH are AI-singer features and stay off on it (SCORE
+  works). TALK has its own lane in the app: with ENGINE on TALK, **RENDER** works even while an AI hook is
+  still singing. That AI hook keeps going and its progress shows on the message line; when it is done,
+  click the display to switch to it (the TALK hook takes its place there).
 - Stem tiles: **LEAD, DRY, BED, DOUBLES, HARMS, AD-LIBS, ANSWER, ALL VOCALS**. Each has **PLAY / STOP**,
   **DRAG TO DAW** (reads **DRAG (MATCHED)** when MATCH DAW made a matched copy) and **SAVE** (copy the file
   to a folder you pick; it remembers the folder).
@@ -585,7 +599,11 @@ LOOP FX knobs: "LOOPS ONLY", "SAVED WITH YOUR SET"; double-click resets one knob
 | START ENGINE | Launch the Hook Lab app in the background (only while OFFLINE) |
 | EXPAND / COMPACT | Full desk or compact view |
 | Lyric sheet | Up to 8 sung lines |
-| VOICE | PRESET, MALE, FEMALE |
+| ENGINE | AI, TALK |
+| VOICE | PRESET, MALE, FEMALE (AI) |
+| TALK VOICE | UNIT-9, TIN TENOR, BASSLINE BOT, MAINFRAME, PIXEL CHOIR, SUGAR WIRE, CARIBE CHIP, CHISPA, GLASS KID, VELVET, SATIN, CLOUD, HUSH, PHONK PHANTOM, SOUNDCLASH, TELEFONO (TALK) |
+| MODE | SUNG, SPEAK (TALK) |
+| MELODY | DEFAULT, LAST HOOK, MIDI FILE (TALK, SUNG) |
 | LANG | AUTO, ES, EN, PT |
 | KEY | PRESET, C to B (default PRESET: the genre preset picks) |
 | SCALE | PRESET, MAJ, MIN, HARM MIN, DORIAN, PHRYG, PHR DOM, MIXO, MAJ PENT, MIN PENT, BLUES (default PRESET) |
