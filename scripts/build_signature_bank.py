@@ -46,6 +46,14 @@ dsp.GENERATORS["fork"] = fdsp.gen_fork
 dsp.GENERATORS["cs_dual"] = fdsp.gen_cs_dual
 dsp.GENERATORS["easel_cx"] = fdsp.gen_easel_cx
 dsp.GENERATORS["tape_frame"] = fdsp.gen_tape_frame
+import basslab_dsp as bdsp  # noqa: E402  (docs/32 Bass Lab generators)
+
+dsp.GENERATORS["sub_pure"] = bdsp.gen_sub_pure
+dsp.GENERATORS["growl_fm"] = bdsp.gen_growl_fm
+dsp.GENERATORS["reese_x"] = bdsp.gen_reese_x
+dsp.GENERATORS["riddim_sq"] = bdsp.gen_riddim_sq
+dsp.GENERATORS["screech"] = bdsp.gen_screech
+dsp.GENERATORS["fx_zap"] = bdsp.gen_fx_zap
 
 SR = dsp.SR
 ROOT = Path(__file__).resolve().parents[1]
@@ -1542,14 +1550,33 @@ def gen_keys() -> dict:
     # flagship helpers that read gp (fork_strike, fork_t60, tine_dur, _tine_ref ...)
     funcs.update({nm: inspect.getsource(getattr(fdsp, nm)) for nm in dir(fdsp)
                   if nm.startswith(("fork_", "tine_", "_tine_")) and callable(getattr(fdsp, nm))})
-    def keys_of(code, seen):
+    # Bass Lab (docs/32): its private helpers read gp too, some through key names passed as
+    # arguments (_motion_hz(p, "wob_hz", "wob_beats"), _sub_layer's level_key "sub")
+    bfuncs = {nm: inspect.getsource(getattr(bdsp, nm)) for nm in dir(bdsp)
+              if nm.startswith("_") and not nm.startswith("__") and callable(getattr(bdsp, nm))}
+
+    def keys_of(code, seen, local=None):
         ks = set(re.findall(r'p(?:\.get\(|\[)"([A-Za-z_0-9]+)"', code))
         for callee in set(re.findall(r"\b(gen_[a-z_0-9]+|_formant_filter|tape_age|fork_[a-z_0-9]+|_?tine_[a-z_0-9]+)\(", code)):
             if callee in funcs and callee not in seen:
                 seen.add(callee)
                 ks |= keys_of(funcs[callee], seen)
+        if local is not None:
+            for pair in re.findall(r'_motion_hz\(p, "([A-Za-z_0-9]+)", "([A-Za-z_0-9]+)"\)', code):
+                ks |= set(pair)
+            if re.search(r"\b_sub_layer\(f, n, p\)", code):
+                ks.add("sub")
+            ks |= set(re.findall(r'_sub_layer\([^)]*"([A-Za-z_0-9]+)"\)', code))
+            for callee in set(re.findall(r"\b(_[a-z][a-z_0-9]*)\(", code)):
+                if callee in local and callee not in seen:
+                    seen.add(callee)
+                    ks |= keys_of(local[callee], seen, local)
         return ks
-    return {name: keys_of(code, set()) | RENDER_KEYS for name, code in src.items()}
+    out = {}
+    for name, fn in dsp.GENERATORS.items():
+        local = bfuncs if fn.__module__ == bdsp.__name__ else None
+        out[name] = keys_of(src[name], set(), local) | RENDER_KEYS
+    return out
 
 
 def check_gp_keys(presets) -> None:

@@ -306,7 +306,8 @@ def render_loop(kit, lane, take):
     evs = kit_events(kit, lane, take)
     if evs:
         e0 = evs[0]
-        g0 = bank.soften(p["gen"], p["gp"]) if e0[3] < 80 else p["gp"]
+        g0 = dict(bank.soften(p["gen"], p["gp"]) if e0[3] < 80 else p["gp"])
+        g0["_bpm"] = kit["bpm"]
         lag = speak_lag(p, g0, e0[2], e0[1] * spb, atk, rel, bank.seed_for(f"{kit['id']}:{lane}:{take}:lag", int(e0[2])))
         pre = max(pre, min(lag, 0.15))
     max_note = 8.5 + pre
@@ -323,6 +324,7 @@ def render_loop(kit, lane, take):
         n = int(dur * SR)
         gp = dict(soft_gp if vel < 80 else p["gp"])    # quiet notes are darker, not only quieter
         gp["_wt0"] = start * spb                        # one running tape wow across the loop (docs/30 j)
+        gp["_bpm"] = kit["bpm"]                         # tempo-locked motion (docs/32 E2: Bass Lab wobbles)
         detune = float(rng.normal(0.0, 0.03))           # about 3 cents
         l, r = bank.render_voice(p, gp, note + detune, n, rng)
         env = note_env(n, int(hold_s * SR), atk, rel)

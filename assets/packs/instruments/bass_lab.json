@@ -1,0 +1,1056 @@
+{
+ "pack": "Bass Lab",
+ "presets": [
+  {
+   "id": "deep_sine_sub",
+   "name": "Deep Sine Sub",
+   "cat": "bass",
+   "tags": [
+    "sub",
+    "dubstep",
+    "dark",
+    "clean",
+    "mono",
+    "bass-lab"
+   ],
+   "gen": "sub_pure",
+   "gp": {
+    "h2": 0.0,
+    "h3": 0.0,
+    "sat": 0.0,
+    "attack": 0.006,
+    "decay": 0.3,
+    "sustain": 1.0
+   },
+   "m": [
+    20000,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "v": {
+    "atk": 3,
+    "rel": 120,
+    "reso": 0.7,
+    "vel": 0.3,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    24,
+    60,
+    6
+   ],
+   "dur": 4.0,
+   "loop": true,
+   "desc": "A pure sine sub, mono, nothing above the fundamental. The floor under a growl: it is felt on big speakers and vanishes on a laptop, which is the point. Pair it with any mid bass."
+  },
+  {
+   "id": "laptop_sub",
+   "name": "Laptop Sub",
+   "cat": "bass",
+   "tags": [
+    "sub",
+    "dubstep",
+    "808",
+    "audible",
+    "mono",
+    "bass-lab"
+   ],
+   "gen": "sub_pure",
+   "gp": {
+    "h2": 0.22,
+    "h3": 0.1,
+    "sat": 0.25,
+    "attack": 0.006,
+    "decay": 0.3,
+    "sustain": 1.0
+   },
+   "m": [
+    20000,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.0
+   ],
+   "v": {
+    "atk": 3,
+    "rel": 140,
+    "reso": 0.7,
+    "vel": 0.35,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    24,
+    60,
+    6
+   ],
+   "dur": 4.0,
+   "loop": true,
+   "desc": "Deep sine sub with its octave and twelfth added and a little saturation, so the bass line still reads on laptop speakers and earbuds while the sine carries the weight on a system."
+  },
+  {
+   "id": "warm_tri_sub",
+   "name": "Warm Tri Sub",
+   "cat": "bass",
+   "tags": [
+    "sub",
+    "dubstep",
+    "warm",
+    "round",
+    "mono",
+    "bass-lab"
+   ],
+   "gen": "sub_pure",
+   "gp": {
+    "h2": 0.05,
+    "h3": 0.18,
+    "sat": 0.6,
+    "attack": 0.008,
+    "decay": 0.3,
+    "sustain": 1.0
+   },
+   "m": [
+    9000,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0
+   ],
+   "v": {
+    "atk": 4,
+    "rel": 160,
+    "reso": 0.7,
+    "vel": 0.35,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    24,
+    60,
+    6
+   ],
+   "dur": 4.0,
+   "loop": true,
+   "desc": "Sine pushed toward a soft triangle: rounder and louder than a pure sine, still clean under heavy mids. Garage and half-time sub lines."
+  },
+  {
+   "id": "long_drop_sub",
+   "name": "Long Drop Sub",
+   "cat": "bass",
+   "tags": [
+    "sub",
+    "808",
+    "dubstep",
+    "trap",
+    "drop",
+    "mono",
+    "bass-lab"
+   ],
+   "gen": "sub_pure",
+   "gp": {
+    "h2": 0.12,
+    "h3": 0.04,
+    "sat": 0.35,
+    "attack": 0.002,
+    "dive_st": 5.0,
+    "dive_t": 0.035,
+    "t60": 3.2
+   },
+   "m": [
+    16000,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0
+   ],
+   "v": {
+    "atk": 0,
+    "rel": 200,
+    "reso": 0.7,
+    "vel": 0.45,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    24,
+    60,
+    3
+   ],
+   "dur": 4.0,
+   "loop": false,
+   "desc": "A long sub hit that drops five semitones into pitch in the first few milliseconds and rings for about three seconds, with no clicky attack. The low hit under a drop or a half-time 808 line.",
+   "vl": 2
+  },
+  {
+   "id": "yoi_growl",
+   "name": "Yoi Growl",
+   "cat": "bass",
+   "tags": [
+    "growl",
+    "dubstep",
+    "brostep",
+    "yoi",
+    "vowel",
+    "aggressive",
+    "one-shot",
+    "bass-lab"
+   ],
+   "gen": "growl_fm",
+   "gp": {
+    "ratio": 1.0,
+    "idx_a": 1.2,
+    "idx_b": 5.5,
+    "idx_t": 0.28,
+    "idx_curve": 0.8,
+    "saw_mix": 0.25,
+    "drive": 3.0,
+    "fold": 0.15,
+    "vowels": [
+     "o",
+     "e",
+     "i"
+    ],
+    "morph_s": 0.3,
+    "morph_curve": 0.9,
+    "fmix": 0.75,
+    "fscale": 1.0,
+    "bwmul": 1.3,
+    "ott": 0.75,
+    "growl_hp": 90,
+    "sub": 0.55,
+    "width_c": 7,
+    "attack": 0.003,
+    "decay": 0.6,
+    "sustain": 0.85
+   },
+   "m": [
+    18000,
+    0.0,
+    0.0,
+    0.35,
+    0.05,
+    0.0,
+    0.15,
+    0.0
+   ],
+   "v": {
+    "atk": 1,
+    "rel": 120,
+    "reso": 0.7,
+    "vel": 0.35,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    24,
+    60,
+    3
+   ],
+   "dur": 1.6,
+   "loop": false,
+   "desc": "The talking 'yoi': an FM growl whose mouth opens from 'o' to 'i' in the first third of a second while the FM index climbs, squashed by three-band compression, with a clean mono sine sub under it. Play short notes on the drop.",
+   "vl": 2
+  },
+  {
+   "id": "wah_growl",
+   "name": "Wah Growl",
+   "cat": "bass",
+   "tags": [
+    "growl",
+    "dubstep",
+    "brostep",
+    "wah",
+    "vowel",
+    "one-shot",
+    "bass-lab"
+   ],
+   "gen": "growl_fm",
+   "gp": {
+    "ratio": 0.5,
+    "ratio2": 2.0,
+    "idx2": 0.6,
+    "idx_a": 4.0,
+    "idx_b": 2.0,
+    "idx_t": 0.4,
+    "saw_mix": 0.35,
+    "drive": 2.6,
+    "vowels": [
+     "u",
+     "o",
+     "a"
+    ],
+    "morph_s": 0.22,
+    "fmix": 0.8,
+    "bwmul": 1.2,
+    "ott": 0.7,
+    "growl_hp": 90,
+    "sub": 0.55,
+    "width_c": 8,
+    "attack": 0.003,
+    "decay": 0.5,
+    "sustain": 0.8
+   },
+   "m": [
+    18000,
+    0.0,
+    0.0,
+    0.35,
+    0.05,
+    0.0,
+    0.15,
+    0.0
+   ],
+   "v": {
+    "atk": 1,
+    "rel": 120,
+    "reso": 0.7,
+    "vel": 0.35,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    24,
+    60,
+    3
+   ],
+   "dur": 1.6,
+   "loop": false,
+   "desc": "A 'wah' that opens from 'u' to 'a' on every hit: a sub-octave modulator for weight and a second one an octave up for snarl. Rhythmic 16th and triplet bass lines.",
+   "vl": 2
+  },
+  {
+   "id": "talking_growl",
+   "name": "Talking Growl",
+   "cat": "bass",
+   "tags": [
+    "growl",
+    "dubstep",
+    "talking",
+    "vowel",
+    "held",
+    "bass-lab"
+   ],
+   "gen": "growl_fm",
+   "gp": {
+    "ratio": 1.0,
+    "idx_a": 3.0,
+    "idx_b": 3.0,
+    "saw_mix": 0.3,
+    "drive": 2.4,
+    "vowels": [
+     "u",
+     "o",
+     "a",
+     "e"
+    ],
+    "talk_hz": 1.5,
+    "talk_beats": 1.0,
+    "fmix": 0.85,
+    "bwmul": 1.2,
+    "ott": 0.65,
+    "growl_hp": 90,
+    "sub": 0.5,
+    "width_c": 0,
+    "attack": 0.005,
+    "decay": 0.4,
+    "sustain": 0.9,
+    "llock": {
+     "ratio": 1.0,
+     "target_s": 2.0
+    },
+    "loop_start": 1.0
+   },
+   "m": [
+    18000,
+    0.0,
+    0.0,
+    0.35,
+    0.05,
+    0.0,
+    0.12,
+    0.0
+   ],
+   "v": {
+    "atk": 2,
+    "rel": 150,
+    "reso": 0.7,
+    "vel": 0.3,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    24,
+    60,
+    3
+   ],
+   "dur": 4.0,
+   "loop": true,
+   "desc": "A held growl that keeps talking 'u-o-a-e' and back about one and a half times a second, looped seamlessly, so a long note never goes static. In the loop kits it talks on the beat."
+  },
+  {
+   "id": "neuro_comb_growl",
+   "name": "Neuro Comb Growl",
+   "cat": "bass",
+   "tags": [
+    "growl",
+    "neuro",
+    "dnb",
+    "dubstep",
+    "metallic",
+    "one-shot",
+    "bass-lab"
+   ],
+   "gen": "growl_fm",
+   "gp": {
+    "ratio": 1.5,
+    "idx_a": 2.0,
+    "idx_b": 6.0,
+    "idx_t": 0.5,
+    "saw_mix": 0.4,
+    "drive": 3.5,
+    "fold": 0.35,
+    "vowels": [
+     "a",
+     "e"
+    ],
+    "morph_s": 0.5,
+    "fmix": 0.5,
+    "comb_ms": 3.1,
+    "comb_amt": 0.6,
+    "ott": 0.8,
+    "growl_hp": 100,
+    "sub": 0.5,
+    "width_c": 10,
+    "attack": 0.003,
+    "decay": 0.5,
+    "sustain": 0.8
+   },
+   "m": [
+    17000,
+    0.0,
+    0.0,
+    0.4,
+    0.05,
+    0.0,
+    0.2,
+    0.0
+   ],
+   "v": {
+    "atk": 1,
+    "rel": 120,
+    "reso": 0.7,
+    "vel": 0.35,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    24,
+    60,
+    3
+   ],
+   "dur": 1.6,
+   "loop": false,
+   "desc": "Metallic neuro bass: a fifth-ratio FM growl, wavefolded, through a 3 ms comb that rings like a pipe. Drum and bass and darker dubstep.",
+   "vl": 2
+  },
+  {
+   "id": "wobble_bass",
+   "name": "Wobble Bass",
+   "cat": "bass",
+   "tags": [
+    "wobble",
+    "dubstep",
+    "classic",
+    "lfo",
+    "tempo-sync",
+    "bass-lab"
+   ],
+   "gen": "growl_fm",
+   "gp": {
+    "ratio": 1.0,
+    "idx_a": 3.0,
+    "idx_b": 3.0,
+    "saw_mix": 0.55,
+    "drive": 2.2,
+    "vowels": [
+     "a"
+    ],
+    "fmix": 0.3,
+    "ott": 0.5,
+    "growl_hp": 80,
+    "sub": 0.6,
+    "width_c": 5,
+    "attack": 0.004,
+    "decay": 0.4,
+    "sustain": 0.95,
+    "llock": {
+     "ratio": 1.0,
+     "target_s": 2.0
+    },
+    "loop_start": 1.0,
+    "wob_beats": 0.5,
+    "wob_lp": 3500,
+    "wob_lp_lo": 220,
+    "wob_shape": "tri",
+    "wob_q": 1.8,
+    "wob_floor": 0.35
+   },
+   "m": [
+    20000,
+    0.0,
+    0.0,
+    0.3,
+    0.05,
+    0.0,
+    0.15,
+    0.0
+   ],
+   "v": {
+    "atk": 2,
+    "rel": 150,
+    "reso": 0.7,
+    "vel": 0.3,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    24,
+    60,
+    3
+   ],
+   "dur": 4.0,
+   "loop": true,
+   "desc": "The classic wobble: a bright FM-saw bass held open, and LFO 2 opening and closing the resonant ladder filter on 8th notes at the song's tempo. Change the LFO 2 rate on MOD for quarter, triplet or 16th wobbles. In the loop kits the same 8th-note wobble is baked in at the kit tempo.",
+   "d": {
+    "FTypeKnob": 1,
+    "CutoffKnob": 700,
+    "ResoKnob": 2.6
+   },
+   "mod": [
+    {
+     "Source": "LFO 2",
+     "Target": "Cutoff",
+     "Intensity": 0.85,
+     "Mode": "Bipolar"
+    }
+   ]
+  },
+  {
+   "id": "tunnel_reese",
+   "name": "Tunnel Reese",
+   "cat": "bass",
+   "tags": [
+    "reese",
+    "dnb",
+    "dubstep",
+    "dark",
+    "phaser",
+    "held",
+    "bass-lab"
+   ],
+   "gen": "reese_x",
+   "gp": {
+    "voices": 4,
+    "detune_c": 22.0,
+    "ph_hz": 0.22,
+    "ph_depth": 0.6,
+    "lp_hz": 0.11,
+    "lp_lo": 350,
+    "lp_hi": 1500,
+    "reso": 0.35,
+    "drive": 1.8,
+    "ott": 0.35,
+    "growl_hp": 70,
+    "sub": 0.65,
+    "attack": 0.01,
+    "decay": 0.5,
+    "sustain": 0.95,
+    "llock": {
+     "ratio": 1.0,
+     "target_s": 4.0
+    },
+    "loop_start": 1.0
+   },
+   "m": [
+    16000,
+    0.0,
+    0.0,
+    0.5,
+    0.1,
+    0.0,
+    0.1,
+    0.0
+   ],
+   "v": {
+    "atk": 4,
+    "rel": 260,
+    "reso": 0.7,
+    "vel": 0.3,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    24,
+    60,
+    3
+   ],
+   "dur": 6.5,
+   "loop": true,
+   "desc": "Four detuned saws beating against each other, a slow phaser and a low-pass that breathes open and shut, over a mono sine sub. Long dark notes that move on their own."
+  },
+  {
+   "id": "rolling_reese",
+   "name": "Rolling Reese",
+   "cat": "bass",
+   "tags": [
+    "reese",
+    "dnb",
+    "garage",
+    "driven",
+    "held",
+    "bass-lab"
+   ],
+   "gen": "reese_x",
+   "gp": {
+    "voices": 2,
+    "detune_c": 14.0,
+    "ph_hz": 0.0,
+    "lp_hz": 0.18,
+    "lp_lo": 500,
+    "lp_hi": 1100,
+    "reso": 0.25,
+    "drive": 2.8,
+    "ott": 0.5,
+    "growl_hp": 70,
+    "sub": 0.6,
+    "attack": 0.006,
+    "decay": 0.4,
+    "sustain": 0.9,
+    "llock": {
+     "ratio": 1.0,
+     "target_s": 3.0
+    },
+    "loop_start": 1.0
+   },
+   "m": [
+    15000,
+    0.0,
+    0.0,
+    0.4,
+    0.05,
+    0.0,
+    0.18,
+    0.0
+   ],
+   "v": {
+    "atk": 3,
+    "rel": 200,
+    "reso": 0.7,
+    "vel": 0.35,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    24,
+    60,
+    3
+   ],
+   "dur": 5.0,
+   "loop": true,
+   "desc": "Two saws 14 cents apart, driven hard, with a gentle filter roll: the rolling drum and bass and garage reese.",
+   "vl": 2
+  },
+  {
+   "id": "riddim_stab",
+   "name": "Riddim Stab",
+   "cat": "bass",
+   "tags": [
+    "riddim",
+    "dubstep",
+    "stab",
+    "nasal",
+    "one-shot",
+    "bass-lab"
+   ],
+   "gen": "riddim_sq",
+   "gp": {
+    "pw": 0.3,
+    "saw_mix": 0.25,
+    "dive_st": 7.0,
+    "dive_t": 0.025,
+    "drive": 3.6,
+    "fold": 0.1,
+    "peak_hz": 720,
+    "peak_q": 5.0,
+    "peak_amt": 1.6,
+    "ott": 0.6,
+    "growl_hp": 100,
+    "sub": 0.6,
+    "width": 0.35,
+    "attack": 0.002,
+    "decay": 0.22,
+    "sustain": 0.45,
+    "lp": 5200
+   },
+   "m": [
+    16000,
+    0.0,
+    0.0,
+    0.3,
+    0.0,
+    0.0,
+    0.15,
+    0.0
+   ],
+   "v": {
+    "atk": 0,
+    "rel": 90,
+    "reso": 0.7,
+    "vel": 0.4,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    24,
+    60,
+    3
+   ],
+   "dur": 1.0,
+   "loop": false,
+   "desc": "Hard-clipped pulse with a quick pitch dive and a nasal peak at about 700 Hz, a short body and a sine sub. The repetitive riddim hit: play it in 8ths and triplets.",
+   "vl": 2
+  },
+  {
+   "id": "riddim_ping",
+   "name": "Riddim Ping",
+   "cat": "bass",
+   "tags": [
+    "riddim",
+    "dubstep",
+    "square",
+    "bouncy",
+    "one-shot",
+    "bass-lab"
+   ],
+   "gen": "riddim_sq",
+   "gp": {
+    "pw": 0.5,
+    "saw_mix": 0.1,
+    "dive_st": 12.0,
+    "dive_t": 0.018,
+    "drive": 2.8,
+    "peak_hz": 1150,
+    "peak_q": 6.0,
+    "peak_amt": 1.3,
+    "ott": 0.5,
+    "growl_hp": 100,
+    "sub": 0.65,
+    "width": 0.3,
+    "attack": 0.002,
+    "decay": 0.16,
+    "sustain": 0.3,
+    "lp": 6200
+   },
+   "m": [
+    16000,
+    0.0,
+    0.0,
+    0.3,
+    0.0,
+    0.0,
+    0.1,
+    0.0
+   ],
+   "v": {
+    "atk": 0,
+    "rel": 80,
+    "reso": 0.7,
+    "vel": 0.4,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    24,
+    60,
+    3
+   ],
+   "dur": 0.8,
+   "loop": false,
+   "desc": "A square bass that pings down an octave on every hit, with a bright 1.1 kHz edge: bouncy riddim and half-time patterns.",
+   "vl": 2
+  },
+  {
+   "id": "screech_lead",
+   "name": "Screech Lead",
+   "cat": "leads",
+   "tags": [
+    "screech",
+    "dubstep",
+    "brostep",
+    "lead",
+    "aggressive",
+    "bass-lab"
+   ],
+   "gen": "screech",
+   "gp": {
+    "ratio": 3.5,
+    "idx_a": 1.0,
+    "idx_b": 4.5,
+    "idx_t": 0.3,
+    "drive": 3.0,
+    "fold": 0.2,
+    "bp_a": 900,
+    "bp_b": 3200,
+    "bp_t": 0.35,
+    "bp_q": 2.5,
+    "ott": 0.55,
+    "vib_c": 25,
+    "vib_hz": 5.5,
+    "vib_delay": 0.25,
+    "attack": 0.004,
+    "decay": 0.5,
+    "sustain": 0.85,
+    "lp": 10000
+   },
+   "m": [
+    17000,
+    0.0,
+    0.0,
+    0.45,
+    0.15,
+    0.1,
+    0.1,
+    0.0
+   ],
+   "v": {
+    "atk": 2,
+    "rel": 220,
+    "reso": 0.7,
+    "vel": 0.4,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    48,
+    84,
+    3
+   ],
+   "dur": 3.0,
+   "loop": true,
+   "desc": "A screaming FM lead: the index climbs and a band-pass sweeps up as the note opens, then a late vibrato. Short call phrases over a drop."
+  },
+  {
+   "id": "laser_zap",
+   "name": "Laser Zap",
+   "cat": "leads",
+   "tags": [
+    "fx",
+    "zap",
+    "dubstep",
+    "laser",
+    "one-shot",
+    "bass-lab"
+   ],
+   "gen": "fx_zap",
+   "gp": {
+    "kind": "zap",
+    "zap_st": 36.0,
+    "zap_t": 0.07,
+    "ratio": 2.0,
+    "idx": 1.6,
+    "drive": 1.6,
+    "t60": 0.5
+   },
+   "m": [
+    18000,
+    0.0,
+    0.0,
+    0.4,
+    0.15,
+    0.15,
+    0.0,
+    0.0
+   ],
+   "v": {
+    "atk": 0,
+    "rel": 120,
+    "reso": 0.7,
+    "vel": 0.4,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    36,
+    84,
+    6
+   ],
+   "dur": 0.8,
+   "loop": false,
+   "desc": "A laser that falls three octaves into its key in about 70 ms. Fills, transitions and the gaps between growls."
+  },
+  {
+   "id": "sub_drop_fx",
+   "name": "Sub Drop FX",
+   "cat": "bass",
+   "tags": [
+    "fx",
+    "drop",
+    "sub",
+    "transition",
+    "one-shot",
+    "bass-lab"
+   ],
+   "gen": "fx_zap",
+   "gp": {
+    "kind": "drop",
+    "fall_st": 24.0,
+    "fall_t": 1.6,
+    "drive": 1.6,
+    "attack": 0.004,
+    "decay": 1.8,
+    "sustain": 0.0
+   },
+   "m": [
+    16000,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "v": {
+    "atk": 0,
+    "rel": 300,
+    "reso": 0.7,
+    "vel": 0.3,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    36,
+    60,
+    12
+   ],
+   "dur": 2.4,
+   "loop": false,
+   "desc": "A sub that falls two octaves over a second and a half: the drop into the drop, or the end of a build."
+  },
+  {
+   "id": "impact_boom",
+   "name": "Impact Boom",
+   "cat": "bass",
+   "tags": [
+    "fx",
+    "impact",
+    "boom",
+    "transition",
+    "one-shot",
+    "bass-lab"
+   ],
+   "gen": "fx_zap",
+   "gp": {
+    "kind": "impact",
+    "dive_st": 24.0,
+    "dive_t": 0.045,
+    "t60": 2.6,
+    "crack": 0.6,
+    "air": 0.15,
+    "drive": 2.2
+   },
+   "m": [
+    16000,
+    0.0,
+    0.0,
+    0.3,
+    0.3,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "v": {
+    "atk": 0,
+    "rel": 400,
+    "reso": 0.7,
+    "vel": 0.4,
+    "lfo": 0.1,
+    "dly": "1/8D",
+    "subdec": 200,
+    "subsus": -60,
+    "trim": 0.0
+   },
+   "z": [
+    24,
+    48,
+    12
+   ],
+   "dur": 3.0,
+   "loop": false,
+   "desc": "A boom with a crack on top for the first beat of a drop: a sine that dives two octaves, a band-passed noise snap and a short air tail."
+  }
+ ]
+}
