@@ -151,6 +151,7 @@ const var T = {
     // ---- lamps
     "lampOff": 0xFF5A0E0F, "lampRed": 0xFFA11719, "lampRedGlow": 0xFFFF3B2A,
     "lampAmber": 0xFFF2A93B, "lampAmberGlow": 0xFFFFD27A,
+    "lampGreen": 0xFF2E9E4A, "lampGreenGlow": 0xFF8CFF9A,
     // ---- typed paper cards
     "card": 0xFFE3D7BB, "cardHi": 0xFFE9DFC6, "paperEdge": 0xFFB9AC8E,
     "cardInk": 0xFF2A221A,     // 10.96 on card
@@ -1364,19 +1365,41 @@ inline function drawVu(g, x, v, lbl)
 S.vuL = 0.0;
 S.vuR = 0.0;
 S.peakHold = 0;
+// docs/32 E6 MIDI IN lamp: lights for any note or controller from the host or a controller
+// (not the on-screen piano / Mac keys on channel 16, not SAMPLES auditions on 15); the label
+// under it names the last event for 2 s, so a connected keyboard is visibly reaching the plugin
+S.midiT = -99.0;
+S.midiTxt = "";
+inline function midiLabel(now)
+{
+    return now - S.midiT < 2.0 ? S.midiTxt : "MIDI";
+}
 const var OutMeter = Content.addPanel("OutMeter", LAYOUT.outMeter[0], LAYOUT.outMeter[1]);
 Content.setPropertiesFromJSON("OutMeter", {"width": LAYOUT.outMeter[2], "height": LAYOUT.outMeter[3],
     "allowCallbacks": "No Callbacks", "saveInPreset": false});
+inline function midiSeen(txt)
+{
+    local now = Engine.getUptime();
+    local was = now - S.midiT < 0.3;
+    S.midiT = now;
+    if (txt != S.midiTxt || !was)
+    {
+        S.midiTxt = txt;
+        OutMeter.repaint();
+    }
+}
 OutMeter.setPaintRoutine(function(g)
 {
     var nowT = Engine.getUptime();
     if (nowT - S.lastPaint > 1.0) armFocus();      // editor (re)opened: the clock repaints this at least every 133 ms
     S.lastPaint = nowT;
     var on = S.cpu > 0.0;
-    drawLamp(g, 27, 2, 16, on, T.lampAmber, T.lampAmberGlow);
+    drawLamp(g, 10, 2, 16, on, T.lampAmber, T.lampAmberGlow);
+    drawLamp(g, 44, 2, 16, nowT - S.midiT < 0.3, T.lampGreen, T.lampGreenGlow);
     g.setColour(T.txt);
     g.setFontWithSpacing(T.BOLD, 9, 0.1);
-    g.drawAlignedText("ON", [0, 19, 70, 10], "centred");
+    g.drawAlignedText("ON", [0, 19, 36, 10], "centred");
+    g.drawFittedText(midiLabel(nowT), [35, 19, 35, 10], "centred", 1, 0.7);
     drawVu(g, 9, S.vuL, "L");
     drawVu(g, 39, S.vuR, "R");
     g.setColour(T.txt);
@@ -5689,6 +5712,12 @@ inline function selfTest()
         || Math.abs(FX_CEIL[1].getAttribute(FX_CEIL[1].getAttributeIndex("LimiterThreshold")) + 0.7) > 0.01
         || Math.abs(FX_CEIL[0].getAttribute(FX_CEIL[0].getAttributeIndex("LimiterAttack")) - 1.0) > 0.01)
     { ok = false; Console.print("RF selftest output ceiling"); }
+    // docs/32 E6: MIDI IN label follows the last event, falls back to MIDI; macros keep HISE MIDI learn
+    midiSeen("CC74");
+    if (midiLabel(Engine.getUptime()) != "CC74") { ok = false; Console.print("RF selftest midi lamp label " + midiLabel(Engine.getUptime())); }
+    S.midiT = -99.0;
+    if (midiLabel(Engine.getUptime()) != "MIDI") { ok = false; Console.print("RF selftest midi lamp idle"); }
+    for (ms = 0; ms < 8; ms++) { if (MACROS[ms].get("enableMidiLearn") != true) { ok = false; Console.print("RF selftest macro midi learn " + ms); } }
     local tso = LoopSampler.getTimestretchOptions();
     if (tso.Mode != "TempoSynced") ok = false;
     local tst = Math.pow(2.0, 0.5) + Math.log(10.0) + Math.sin(1.0) + Math.cos(1.0) + Math.abs(-1.0);
@@ -5729,6 +5758,7 @@ function onNoteOn()
     if (Message.getChannel() == 15) return;   // SAMPLES auditions: slot notes, not keys the player pressed
     var n = Message.getNoteNumber();
     var v = Message.getVelocity();
+    if (Message.getChannel() != 16) midiSeen(Engine.getMidiNoteName(n));
     HELD[n] = v;
     S.lastNote = n;
     S.lastVel = v;
@@ -5744,6 +5774,10 @@ function onNoteOff()
 }
 function onController()
 {
+    var ch = Message.getChannel();
+    if (ch == 15 || ch == 16) return;
+    var cc = Message.getControllerNumber();       // HiseEvent: pitch bend = 128, aftertouch = 129
+    midiSeen(cc == 128 ? "BEND" : (cc == 129 ? "PRESS" : (cc == 64 ? "PEDAL" : "CC" + cc)));
 }
 function onTimer()
 {

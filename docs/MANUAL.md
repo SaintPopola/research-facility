@@ -121,6 +121,20 @@ The setting is saved per user on this Mac (not per sound and not in the Set).
 **To record from the computer keyboard:** set MAC KEYS: OFF, turn on Live's Computer MIDI Keyboard, arm
 the track and record. With a MIDI controller, MAC KEYS does not matter.
 
+### A MIDI keyboard controller
+
+- Any channel plays (channel 16 is shared with the on-screen piano). In Live, arm or monitor the track that
+  holds Sweet Melody; in the standalone app every MIDI input is switched on at start.
+- The green **MIDI** lamp at the top of the OUTPUT column flashes for every note or controller that reaches
+  the plugin, and the label under it names the last one for 2 s: a note (`C3`), `CC74`, `BEND`, `PRESS`
+  (aftertouch) or `PEDAL` (sustain). If it stays dark while you play, the MIDI is not reaching the plugin:
+  check Live's MIDI From and the track's arm or monitor.
+- Pitch bend moves the pitch up to 2 semitones (BEND on SHAPE). The mod wheel sets vibrato depth while VIA
+  WHEEL is lit (SHAPE). Mod wheel and aftertouch are also MOD page sources (MW, AT) you can route anywhere.
+  The sustain pedal holds notes.
+- **MIDI learn:** right-click any of the eight macro knobs, choose Learn, then move a knob or fader on the
+  controller. The same menu removes the assignment. Assignments are saved with the Set.
+
 ### The PREVIEW key layout
 
 With MAC KEYS: PREVIEW the middle letter row plays C3 to E4:
@@ -441,6 +455,7 @@ its replacement loads.
 |---|---|
 | Recording gives an empty clip | MAC KEYS is on PREVIEW: those keys never reach Live. Set MAC KEYS: OFF and turn on Live's Computer MIDI Keyboard, or play a MIDI controller. |
 | Recorded MIDI makes no sound | The plugin is in LOOPS or SAMPLES (the mode is saved with the Set). In LOOPS only C3 to D#4 sound; in SAMPLES only the PLAY KEYS range sounds. Press PLAY in the header. Also check the clip is on the track that holds Sweet Melody and that the track is monitoring. |
+| A MIDI keyboard plays nothing | Watch the MIDI lamp. Dark: the notes never arrive (Live's MIDI From, arm or monitor). Flashing but silent: see the row above. |
 | The Mac keys do nothing | With MAC KEYS: OFF they belong to Live (turn on its Computer MIDI Keyboard). With PREVIEW, a search field may hold the focus: click the piano. |
 | Loops drift from the grid | Loops start when their key is pressed. Quantize the recorded notes. |
 | Loops stopped by themselves | A new kit, a LATCH switch or a tempo change that flips the half/double feel stops all loops. |
@@ -467,6 +482,7 @@ Ranges are as printed or as set in the code. "%" knobs run 0 to 100%.
 | PLAY, SHAPE, MOD, LOOPS, SAMPLES | Page keys; the lit lamp shows the current page |
 | OPTION | A label plate; no function in this build |
 | ON lamp, L / R VU meters | Lit while the engine runs; output level, -40 to 0 dBFS |
+| MIDI lamp | Flashes for every note or controller from Live or a controller (not the on-screen piano); the label shows the last one |
 | VOICES, CPU % | Sounding voices; plugin CPU use |
 | PEAK lamp | Lights for about 0.6 s when the output passes about -0.3 dBFS |
 | PREVIEW | Plays the sound's preview phrase (PLAY, SHAPE, MOD only) |
