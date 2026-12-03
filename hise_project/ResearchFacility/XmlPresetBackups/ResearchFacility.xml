@@ -10,6 +10,10 @@
           <ChildProcessors/>
           <Content/>
         </Processor>
+        <Processor Type="MidiPlayer" ID="Melody Player" Bypassed="0" CurrentSequence="0" CurrentTrack="1"
+                   LoopEnabled="1" PlaybackSpeed="1.0">
+          <ChildProcessors/>
+        </Processor>
         <Processor Type="ScriptProcessor" ID="SampleRouter" Bypassed="0">
           <ChildProcessors/>
           <Content/>

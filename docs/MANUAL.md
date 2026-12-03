@@ -6,7 +6,7 @@ one 1200 x 800 window. A second plugin, Hook Lab, sends lyrics to a local singin
 vocal stems to drag into your song.
 
 This manual is written for Ableton Live 12 on a Mac and describes the build in this repository. Every
-control name below is the label printed in the plugin. The header has five page keys:
+control name below is the label printed in the plugin. The header has six page keys:
 
 | Page key | What you get |
 |---|---|
@@ -15,8 +15,9 @@ control name below is the label printed in the plugin. The header has five page 
 | MOD | Modulation: 11 sources, their settings and the routing MATRIX |
 | LOOPS | Loop Lines: tempo-synced loop kits played from the keyboard |
 | SAMPLES | A browser for the samples on your Mac, matched to your song's tempo and key |
+| MELODY | GUIDE lights the notes of your chords on the piano; CREATE writes a melody and hands it to Live as MIDI |
 
-PLAY, SHAPE and MOD play the instrument. LOOPS and SAMPLES switch the instrument off and play their own
+PLAY, SHAPE, MOD and MELODY play the instrument. LOOPS and SAMPLES switch the instrument off and play their own
 sounds instead (see "Recorded MIDI makes no sound" in Troubleshooting).
 
 ## 1. Install
@@ -230,7 +231,7 @@ edit. Loading a sound sets every SHAPE value to that sound's own values.
   MOD page. A jack's ring lights in the source colour when it is routed, with a count badge, and a small
   lamp under it shows the source moving.
 
-All ranges are in the reference (section 14).
+All ranges are in the reference (section 15).
 
 ## 7. Modulation: the MOD page
 
@@ -256,7 +257,48 @@ A LEVEL, BODY or GRIT to pick a source.
 Loading a sound puts every source setting back to its default and replaces the routings with the sound's
 own (most sounds have none). Routings are saved with the Set.
 
-## 8. Effects
+## 8. Melodies: the MELODY page
+
+The MELODY key in the header opens two tabs, GUIDE and CREATE. KEY and SCALE at the top belong to both.
+
+### GUIDE: the piano shows what to play
+
+- **PROGRESSION:** up to 8 chord cards, each with its Roman numeral, chord name and notes (`i7`, `Am7`,
+  `A C E G`). Click a card to edit it; it also becomes the chord sounding now. Under CHORD pick the degree
+  (named for the scale) and its colour: TRIAD, 7TH, SUS2, SUS4 or ADD9. The preset stepper loads a genre
+  progression with its scale; SLOTS sets how many cards play; CLEAR starts again.
+- **KEY MODE** (top right): OFF; GUIDE lights the piano: red is the chord root, amber the other chord tones,
+  plain keys are in the scale, dark keys are outside it, blue shows the next chord on the last beat before it
+  changes. SCALE also moves every note you play to the nearest scale note; CHORD moves it to the nearest note
+  of the chord that is sounding (a tie goes down). KEY MODE works on PLAY, SHAPE, MOD and MELODY, not in
+  LOOPS or SAMPLES.
+- **Which chord sounds:** while Live plays, BAR changes chord every bar and HALF every half bar, counted
+  from the start of the song in 4/4 (card 1 on bar 1, card 2 on bar 2 ...). HAND changes only when you click
+  a card or press a trigger key.
+- **TRIGGER KEYS:** choose an octave (C0, C1 or C2 up to the next C). Its white keys pick cards 1 to 8 and
+  never sound; its black keys do nothing. With PLAY CHORD lit, a trigger key also plays the whole chord until
+  you let go (one-finger chords).
+- **What Live records:** the keys you pressed. With SCALE or CHORD on, they play back moved for as long as
+  the mode stays on; turn it off and they play as recorded. Recorded trigger keys change chords on playback.
+
+### CREATE: the plugin writes the melody
+
+- **Settings:** GENRE, MOOD, ROLE (HOOK / LEAD, ARP, BASSLINE, COUNTER, CHORDS), BARS (2, 4, 8), RANGE
+  (LOW, MID, HIGH), DENSITY, COMPLEXITY (catchy to intricate), SWING (GENRE uses the genre's own), SEED with
+  DICE, and USE GUIDE CHORDS (write over the GUIDE progression instead of a genre progression). Picking a
+  genre or a mood also sets SCALE to its scale; change SCALE afterwards to override it.
+- **GENERATE** writes a new melody on every press. **VARIATION** keeps the first half and writes a new
+  answer. **LOCK RHYTHM** / **LOCK NOTES** keep that part of the current melody the next time you generate.
+  **OCT - / OCT +** move it by octaves. The small screen draws the notes.
+- **PLAY** loops the melody through the current sound at the host tempo. It is a preview: it stops when Live
+  starts playing, and Live does not record it.
+- **DRAG MIDI TO LIVE:** drag the key onto a clip slot or an arrangement track and Live makes a MIDI clip
+  of it. **SAVE .MID** writes the same file to
+  `~/Library/Application Support/Research Facility/Sweet Melody/Melodies`.
+- The same settings and seed always write the same melody, so a Set reopens with it. LOCK and VARIATION
+  edits are not kept with the Set: drag the MIDI into Live to keep them.
+
+## 9. Effects
 
 One master chain serves the whole plugin: drive, master filter, an EQ colour stage, chorus, tempo delay,
 reverb, then the output ceiling: two look-ahead limiters that keep peaks under -0.3 dBFS (true peak) in every
@@ -273,7 +315,7 @@ The macros keep their values while you are in LOOPS or SAMPLES. Automation that 
 stored on the knobs and applied when you go back to PLAY. LOOP FX are not host parameters; they are saved
 with the Set.
 
-## 9. Loop Lines (LOOPS page)
+## 10. Loop Lines (LOOPS page)
 
 A kit is 16 original loops in one tempo and key: four **lanes** (KEYS, BASS, PLUCK, AIR) with four
 **takes** each, on the 16 keys from C3 to D#4.
@@ -304,7 +346,7 @@ A kit is 16 original loops in one tempo and key: four **lanes** (KEYS, BASS, PLU
 - The octave keys do not apply in LOOPS: the lanes sit on the home row, and your octave returns when you
   leave.
 
-## 10. SAMPLES page
+## 11. SAMPLES page
 
 SAMPLES browses an index of the sounds on your Mac and plays them matched to Live's tempo and a song key.
 
@@ -323,7 +365,7 @@ The index is `SampleBrowser/index.json` next to it; problems are written to `ind
   song goes to the relative minor, and the other way round.
 - **IN KEY** keeps sounds that reach the song key within 2 semitones; **IN TEMPO** keeps loops that need
   little stretch. The genre chips start with REGGAETON (a group of genres), then your index's eight most
-  common genres. The rest of the rail is listed in section 14.
+  common genres. The rest of the rail is listed in section 15.
 
 ### Results and audition
 
@@ -349,7 +391,7 @@ Hearts, play counts, hidden sounds, key fixes and the filter view are stored in
 `SampleBrowser/user.json` (per user). The song key, SPEED and the PLAY KEYS sound are saved with the Set;
 PITCH, OCT and LEVEL are not.
 
-## 11. Hook Lab (companion plugin)
+## 12. Hook Lab (companion plugin)
 
 Hook Lab is a separate instrument plugin. It is the front end of the Hook Lab app, which runs the singing
 engine on this Mac and answers only on `127.0.0.1:7972`. Nothing goes to the internet. Every result is an
@@ -432,7 +474,7 @@ folders; POLISH writes `_polish` files into the same folder; the turbo files are
 tells it the Set's tempo and key: pick it in Live's Settings, Link, Tempo & MIDI, in a free Control
 Surface slot with Input and Output set to None, and turn on Scale Mode for key matching.
 
-## 12. Saving your work
+## 13. Saving your work
 
 There is no preset-save button inside Sweet Melody. Your work is saved by Live, in the Set (or in a Live
 device preset of the plugin).
@@ -449,12 +491,14 @@ The per-user files live in `~/Library/Application Support/Research Facility/Swee
 a Set, the plugin comes back on the same sound with your edits. If that sound was retired in a later build,
 its replacement loads.
 
-## 13. Troubleshooting
+## 14. Troubleshooting
 
 | Symptom | Cause and fix |
 |---|---|
 | Recording gives an empty clip | MAC KEYS is on PREVIEW: those keys never reach Live. Set MAC KEYS: OFF and turn on Live's Computer MIDI Keyboard, or play a MIDI controller. |
 | Recorded MIDI makes no sound | The plugin is in LOOPS or SAMPLES (the mode is saved with the Set). In LOOPS only C3 to D#4 sound; in SAMPLES only the PLAY KEYS range sounds. Press PLAY in the header. Also check the clip is on the track that holds Sweet Melody and that the track is monitoring. |
+| The notes I play come out different | KEY MODE SCALE or CHORD is on (MELODY page): it moves notes onto the scale or the chord, also on playback. Set KEY MODE to OFF or GUIDE. |
+| Some low keys never sound | They are TRIGGER KEYS (MELODY page, GUIDE): they pick chords. Set TRIGGER KEYS to OFF. |
 | A MIDI keyboard plays nothing | Watch the MIDI lamp. Dark: the notes never arrive (Live's MIDI From, arm or monitor). Flashing but silent: see the row above. |
 | The Mac keys do nothing | With MAC KEYS: OFF they belong to Live (turn on its Computer MIDI Keyboard). With PREVIEW, a search field may hold the focus: click the piano. |
 | Loops drift from the grid | Loops start when their key is pressed. Quantize the recorded notes. |
@@ -468,7 +512,7 @@ its replacement loads.
 | MATCH DAW: no project tempo yet | Hook Lab has no project tempo: run it inside Live (HOST TEMPO) or set up the Live bridge. |
 | The meters show PEAK | The output went above about -0.3 dBFS even after the output ceiling, so the sound is extremely hot. Lower it (A LEVEL on SHAPE); Live's track fader comes after the meter. |
 
-## 14. Reference: every page and control
+## 15. Reference: every page and control
 
 Ranges are as printed or as set in the code. "%" knobs run 0 to 100%.
 
@@ -479,8 +523,7 @@ Ranges are as printed or as set in the code. "%" knobs run 0 to 100%.
 | < / > paddles | Previous / next sound in the list (PLAY, SHAPE, MOD), kit (LOOPS) or result (SAMPLES) |
 | Patch card (name) | Click: PREVIEW the sound (PLAY, SHAPE, MOD), play the selected result (SAMPLES). Shows position, BPM (LOOPS) or result number |
 | Heart stamp | Favourite the sound (PLAY, SHAPE, MOD) or the selected sample (SAMPLES); hidden in LOOPS |
-| PLAY, SHAPE, MOD, LOOPS, SAMPLES | Page keys; the lit lamp shows the current page |
-| OPTION | A label plate; no function in this build |
+| PLAY, SHAPE, MOD, LOOPS, SAMPLES, MELODY | Page keys; the lit lamp shows the current page |
 | ON lamp, L / R VU meters | Lit while the engine runs; output level, -40 to 0 dBFS |
 | MIDI lamp | Flashes for every note or controller from Live or a controller (not the on-screen piano); the label shows the last one |
 | VOICES, CPU % | Sounding voices; plugin CPU use |
@@ -568,6 +611,24 @@ Switch knobs (TYPE, SUB OCT) move by vertical drag, one step per detent; SEMI an
 | MATRIX strip | INV | Invert the source |
 | MATRIX strip | DEL | Delete the route |
 
+### MELODY page
+
+| Control | What it does |
+|---|---|
+| GUIDE / CREATE | The two tabs |
+| KEY, SCALE | Key and scale for both tabs (9 scales, from minor to hungarian minor) |
+| KEY MODE: OFF, GUIDE, SCALE, CHORD | Piano colours; SCALE / CHORD also move played notes (section 8) |
+| Chord cards 1 to 8 | Click: edit this chord and make it sound now. `+`: add a card |
+| SLOTS, preset stepper, CLEAR | Cards in use; load a genre progression; start again |
+| BAR, HALF, HAND | Chord changes with the host every bar, every half bar, or only by hand |
+| CHORD: degree keys, TRIAD / 7TH / SUS2 / SUS4 / ADD9 | The selected card's chord |
+| TRIGGER KEYS, PLAY CHORD | Octave whose white keys pick cards; play the chord with the trigger key |
+| GENRE, MOOD, ROLE, BARS, RANGE | CREATE inputs |
+| DENSITY, COMPLEXITY, SWING | Drag left / right; SWING starts at the genre's own |
+| SEED, DICE, USE GUIDE CHORDS | The melody's seed; a new seed; write over the GUIDE chords |
+| GENERATE, PLAY / STOP, VARIATION, LOCK RHYTHM, LOCK NOTES, OCT - / + | See section 8 |
+| DRAG MIDI TO LIVE, SAVE .MID | Drag the melody into Live as a clip; save it as a .mid |
+
 ### LOOPS page
 
 | Control | What it does |
@@ -607,7 +668,7 @@ LOOP FX knobs: "LOOPS ONLY", "SAVED WITH YOUR SET"; double-click resets one knob
 | Audition | SONG KEY | C to B |
 | Audition | MAJ, MIN, KEY ON | Scale; song key on or off |
 | Audition | PLAY KEYS / ON KEYS | Selected sound on the keyboard |
-| Audition | SIMILAR, FIX KEY, BACK, STOP, HIDE | See section 10 |
+| Audition | SIMILAR, FIX KEY, BACK, STOP, HIDE | See section 11 |
 | Audition | DRAG ORIGINAL | Original file into Live, with WARP and transpose hint |
 
 ### Hook Lab: compact view
@@ -628,7 +689,7 @@ LOOP FX knobs: "LOOPS ONLY", "SAVED WITH YOUR SET"; double-click resets one knob
 | BARS | PRESET, 4, 8, 12, 16 (default PRESET) |
 | FAMILY, GENRE | Genre preset (6 families) |
 | TAKES | 1 to 8 (4 at most outside R&B / SOUL) |
-| SYNC LIVE, INTENSE, MATCH DAW | Lit switches (section 11) |
+| SYNC LIVE, INTENSE, MATCH DAW | Lit switches (section 12) |
 | RENDER / CANCEL | Start or cancel the job |
 | TAKE A to TAKE D | Click to play, drag into Live |
 | LEAD, DRY, BED, DOUBLES, HARMS, AD-LIBS, ANSWER, ALL VOCALS | Stem tiles with PLAY / STOP, DRAG TO DAW, SAVE |
@@ -658,3 +719,4 @@ LOOP FX knobs: "LOOPS ONLY", "SAVED WITH YOUR SET"; double-click resets one knob
 - Hook Lab DCW, CAPTION and SEP TOP-K: meaning not stated in the plugin code; read from the app's `docs/API.md`.
 - There is no HOOK page inside Sweet Melody (a code comment plans one); Hook Lab is the separate plugin above. Its START path is one absolute path in the code (this Mac's `~/Desktop/Sweet Melody Vocal/Hook Lab.app`).
 - Output ceiling: settings chosen on an exact Python port of the HISE 4.1.0 limiter run over renders of the 0.3.0 plug-in (-0.54 dBTP worst); the built plug-in itself not yet measured.
+- MELODY page: the panel, GUIDE colours and DRAG MIDI were not looked at in a built plug-in when this was written; KeyShift's SCALE / CHORD snapping and trigger keys are compiled and code-reviewed but not run by the self-test (it cannot send MIDI).

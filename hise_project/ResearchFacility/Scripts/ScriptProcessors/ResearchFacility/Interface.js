@@ -743,12 +743,20 @@ inline function applyFeel()
     }
 }
 
+// MELODY page state (docs/32; logic in MelodyPage.js). Declared here: keyTint reads it.
+const var MG = {"tab": 0, "key": 9, "scale": 0, "n": 4, "deg": [0, 5, 2, 6, 0, 0, 0, 0], "vars": [0, 0, 0, 0, 0, 0, 0, 0],
+                "sel": 0, "cur": 0, "mode": 0, "adv": 0, "trig": 0, "playChord": true, "preset": 0, "info": [],
+                "scaleMask": 0, "ghost": false, "cGenre": 0, "mood": 0, "role": 0, "density": 0.6, "range": 1, "bars": 1,
+                "complexity": 0.4, "swing": -1, "useGuide": false, "seed": 1, "lockR": false, "lockN": false, "oct": 0,
+                "base": [], "baseBars": 4, "prog": [], "msg": "", "playing": false, "runSeen": false};
+
 // Mac keyboard: JUCE maps the QWERTY row to MIDI 60-76; KeyShift moves it by S.shift octaves
 const var QWERTY_LO = 60;
 const var QWERTY_HI = 76;
 
 inline function keyTint(n)
 {
+    if (S.mode == 0 && MG.mode > 0 && MG.n > 0 && MG.info.length > 0) return guideTint(n);   // docs/32 GUIDE colours
     if (S.mode == 1 && n >= LOOP_FIRST_NOTE && n < LOOP_FIRST_NOTE + 16)
         return Colours.withAlpha(LANE_COL[Math.floor((n - LOOP_FIRST_NOTE) / 4)], (S.latch && HELD[n] > 0) ? 0.95 : 0.5);
     if (S.mode == 2 && SM.playLo >= 0 && n >= SM.playLo && n <= SM.playHi)
@@ -1085,10 +1093,17 @@ Bg.setPaintRoutine(function(g)
 // HEADER
 // ============================================================================
 // docs/28 header (local to LAYOUT.header): nameplate, prev/next paddles, typed patch card
-// in an aluminium holder with the FAV stamp, five ivory page keys with lamps, OPTION plate
-const var HDR_SEG_X = [772, 830, 888, 946, 1004];
-const var HDR_SEG_W = [56, 56, 56, 56, 56];
-const var HDR_SEGS = [["PLAY", "play"], ["SHAPE", "shape"], ["MOD", "mod"], ["LOOPS", "loops"], ["SAMPLES", "samples"]];
+// in an aluminium holder with the FAV stamp, six ivory page keys with lamps
+const var HDR_SEG_X = [772, 830, 888, 946, 1004, 1062];
+const var HDR_SEG_W = [56, 56, 56, 56, 56, 56];
+const var HDR_SEGS = [["PLAY", "play"], ["SHAPE", "shape"], ["MOD", "mod"], ["LOOPS", "loops"], ["SAMPLES", "samples"], ["MELODY", "melody"]];
+// header key / silk row of the current view: pages 0-2, LOOPS 3, SAMPLES 4, MELODY page 5
+inline function viewIndex()
+{
+    if (S.mode == 1) return 3;
+    if (S.mode == 2) return 4;
+    return S.page == 3 ? 5 : S.page;
+}
 const var Header = Content.addPanel("Header", LAYOUT.header[0], LAYOUT.header[1]);
 Content.setPropertiesFromJSON("Header", {"width": LAYOUT.header[2], "height": LAYOUT.header[3], "allowCallbacks": "Clicks & Hover"});
 Header.data.hover = "";
@@ -1200,18 +1215,11 @@ Header.setPaintRoutine(function(g)
         g.drawEllipse([676, 13, 26, 26], 1.2);                     // rubber-stamp ring
     }
 
-    // page keys + OPTION plate
-    var seg = S.mode == 1 ? 3 : (S.mode == 2 ? 4 : S.page);
+    // page keys (MELODY took the OPTION plate's place, docs/32)
+    var seg = viewIndex();
     var si = 0;
-    for (si = 0; si < 5; si++)
+    for (si = 0; si < 6; si++)
         drawPageKey(g, HDR_SEG_X[si], HDR_SEGS[si][0], seg == si, hv == HDR_SEGS[si][1]);
-    g.setGradientFill([0xFFD5D8DB, 0, 8, T.aluDark, 0, 44, false]);
-    g.fillRoundedRectangle([1062, 8, 56, 36], 3.0);
-    screwHead(g, 1065, 23, 5);
-    screwHead(g, 1110, 23, 5);
-    g.setColour(T.cardInk);
-    g.setFontWithSpacing(T.FONT, 9, 0.12);
-    g.drawAlignedText("OPTION", [1062, 8, 56, 36], "centred");
 });
 
 Header.setMouseCallback(function(event)
@@ -1227,7 +1235,7 @@ Header.setMouseCallback(function(event)
         else
         {
             var k = 0;
-            for (k = 0; k < 5; k++)
+            for (k = 0; k < 6; k++)
                 if (event.x >= HDR_SEG_X[k] && event.x < HDR_SEG_X[k] + HDR_SEG_W[k]) h = HDR_SEGS[k][1];
         }
     }
@@ -1236,6 +1244,7 @@ Header.setMouseCallback(function(event)
         if (h == "play") { setMode(0); setPage(0); }
         else if (h == "shape") { setMode(0); setPage(1); }
         else if (h == "mod") { setMode(0); setPage(2); }
+        else if (h == "melody") { setMode(0); setPage(3); }
         else if (h == "loops") setMode(1);
         else if (h == "samples") setMode(2);
         else if (S.mode == 2)
@@ -1270,11 +1279,12 @@ const var SILK = [
     [["LIBRARY", 36, 340], ["SOURCES", 352, 530], ["FILTER", 530, 712], ["CONTOUR", 712, 894], ["PITCH", 894, 1072], ["OUTPUT", 1084, 1164]],
     [["LIBRARY", 36, 340], ["SOURCES", 352, 555], ["SOURCE EDIT", 555, 821], ["ROUTING", 821, 1072], ["OUTPUT", 1084, 1164]],
     [["LOOP KITS", 36, 340], ["LOOP FX", 352, 1072], ["OUTPUT", 1084, 1164]],
-    [["SAMPLE LIBRARY", 36, 340], ["SAMPLES", 352, 1072], ["OUTPUT", 1084, 1164]]
+    [["SAMPLE LIBRARY", 36, 340], ["SAMPLES", 352, 1072], ["OUTPUT", 1084, 1164]],
+    [["LIBRARY", 36, 340], ["MELODY", 352, 1072], ["OUTPUT", 1084, 1164]]
 ];
 inline function silkState()
 {
-    return S.mode == 1 ? 3 : (S.mode == 2 ? 4 : S.page);
+    return viewIndex();
 }
 
 const var Silk = Content.addPanel("Silk", LAYOUT.silk[0], LAYOUT.silk[1]);
@@ -3872,10 +3882,12 @@ inline function setPage(pg)
     S.page = pg;
     local shape = (S.mode == 0 && pg == 1);
     local mod = (S.mode == 0 && pg == 2);
-    local play = !shape && !mod && S.mode != 2;
+    local melody = (S.mode == 0 && pg == 3);
+    local play = !shape && !mod && !melody && S.mode != 2;
     local i = 0;
     ShapePage.showControl(shape);
     ModPage.showControl(mod);
+    melShow(melody);
     Visualiser.showControl(play);
     VisGlass.showControl(play);
     Bezel.showControl(play);
@@ -5109,6 +5121,7 @@ inline function onPresetKey(component, value)
 PresetKey.setControlCallback(onPresetKey);
 
 include("SamplesPage.js");
+include("MelodyPage.js");       // docs/32 MELODY page: GUIDE + CREATE
 
 const var LoopFxKey = Content.addLabel("LoopFxKey", 0, 0);
 Content.setPropertiesFromJSON("LoopFxKey", {"saveInPreset": true, "visible": false, "width": 1, "height": 1, "editable": false, "text": ""});
@@ -5318,6 +5331,7 @@ inline function setMode(m)
     if (S.mode == 1 && S.shiftKeep != 0) { S.shift = S.shiftKeep; Globals.keyShift = S.shift; S.shiftKeep = 0; }
     if (m == 1 && S.shift != 0) { S.shiftKeep = S.shift; S.shift = 0; Globals.keyShift = 0; }   // lanes sit on the home octave
     S.mode = m;
+    if (m != 0 && MG.playing) melSetPlaying(false);          // the CREATE preview belongs to the instrument
     // loops run through the instrument's master FX: a dark instrument preset (low TONE, big
     // SPACE/ECHO) muffled every kit. LOOPS gets a clean FX state; PLAY gets its macros back.
     if (m == 1) applyLoopFx();
@@ -5720,6 +5734,44 @@ inline function selfTest()
     S.midiT = -99.0;
     if (midiLabel(Engine.getUptime()) != "MIDI") { ok = false; Console.print("RF selftest midi lamp idle"); }
     for (ms = 0; ms < 8; ms++) { if (MACROS[ms].get("enableMidiLearn") != true) { ok = false; Console.print("RF selftest macro midi learn " + ms); } }
+    // docs/32 E3 MELODY GUIDE: chord names per scale, presets reach KeyShift, key colours
+    local mgWas = [MG.key, MG.scale, MG.n, MG.mode, MG.cur, MG.sel];
+    MG.key = 9;
+    MG.scale = MELODY_SCALES.indexOf("minor");
+    local mci = melChordInfo(0, 1);
+    if (mci.name != "Am7" || mci.notes != "A C E G" || mci.roman != "i7") { ok = false; Console.print("RF selftest melody chord " + mci.name + " " + mci.notes + " " + mci.roman); }
+    if (melChordInfo(4, 0).name != "Em" || melChordInfo(1, 0).name != "Bdim" || melChordInfo(1, 0).roman != "iio" || melChordInfo(5, 0).roman != "VI")
+    { ok = false; Console.print("RF selftest melody minor " + melChordInfo(4, 0).name + melChordInfo(1, 0).name + melChordInfo(5, 0).roman); }
+    MG.key = 0;
+    MG.scale = MELODY_SCALES.indexOf("major");
+    if (melChordInfo(4, 1).name != "G7" || melChordInfo(3, 1).name != "Fmaj7" || melChordInfo(0, 4).notes != "C E G D" || melChordInfo(1, 3).name != "Dsus4")
+    { ok = false; Console.print("RF selftest melody major " + melChordInfo(4, 1).name + melChordInfo(3, 1).name + melChordInfo(0, 4).notes + melChordInfo(1, 3).name); }
+    MG.key = 9;
+    MG.scale = MELODY_SCALES.indexOf("harmonic_minor");
+    if (melChordInfo(4, 0).name != "E" || melChordInfo(4, 1).name != "E7") { ok = false; Console.print("RF selftest melody harmonic " + melChordInfo(4, 0).name); }
+    melLoadPreset(0);
+    if (Globals.mgN != MG.n || Globals.mgChord[0] != MG.info[0].mask || Globals.mgVoicing[0] != MG.info[0].voicing[0] || MG.info[0].voicing[0] < 48 || MG.info[0].voicing[0] > 59)
+    { ok = false; Console.print("RF selftest melody publish"); }
+    MG.mode = 1;
+    MG.cur = 0;
+    melPublish();
+    local mroot = 48 + MG.info[0].pcs[0];
+    if (Globals.mgMode != 1 || guideTint(mroot) == 0 || guideTint(mroot) == guideTint(mroot + 1)) { ok = false; Console.print("RF selftest melody colours"); }
+    if (HDR_SEGS.length != 6 || SILK.length != 6 || SILK[5][SILK[5].length - 1][0] != "OUTPUT") { ok = false; Console.print("RF selftest melody header / silk"); }
+    // docs/32 E5 CREATE: a generated melody fills the Melody Player
+    local mgBaseWas = MG.base;
+    MG.base = [];
+    melGenerate(2);
+    if (MG.base.length == 0 || MelPlayer.isEmpty() || Math.abs(MelPlayer.getEventList().length - 2 * MG.base.length) > 0)
+    { ok = false; Console.print("RF selftest melody player " + MG.base.length + " notes, " + MelPlayer.getEventList().length + " events"); }
+    local mgFile = melMidiFile();                                  // DRAG MIDI / SAVE write this file
+    if (!isDefined(mgFile) || mgFile == 0 || !mgFile.isFile()) { ok = false; Console.print("RF selftest melody .mid not written"); }
+    else mgFile.deleteFileOrDirectory();
+    MG.base = mgBaseWas;
+    MelPlayer.clearAllSequences();
+    MG.key = mgWas[0]; MG.scale = mgWas[1]; MG.n = mgWas[2]; MG.mode = mgWas[3]; MG.cur = mgWas[4]; MG.sel = mgWas[5];
+    melPublish();
+    MelodyKey.setValue("");
     // docs/32 E5: the HiseScript melody port gives the Python reference's notes on every parity case
     local mgBad = mgParity();
     if (mgBad > 0) { ok = false; Console.print("RF selftest melody parity: " + mgBad + " of " + MELODY_PARITY.length + " cases differ"); }
