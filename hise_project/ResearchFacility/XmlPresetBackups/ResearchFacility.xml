@@ -80,6 +80,22 @@
           <ChildProcessors/>
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
+        <Processor Type="Dynamics" ID="Ceiling 1" Bypassed="0" GateEnabled="0" GateThreshold="-100.0"
+                   GateAttack="10.0" GateRelease="40.0" CompressorEnabled="0" CompressorThreshold="0.0"
+                   CompressorRatio="1.0" CompressorAttack="10.0" CompressorRelease="40.0" LimiterEnabled="1"
+                   LimiterThreshold="-1.2" LimiterAttack="1.0" LimiterRelease="100.0" CompressorMakeup="0"
+                   LimiterMakeup="0">
+          <ChildProcessors/>
+          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+        </Processor>
+        <Processor Type="Dynamics" ID="Ceiling 2" Bypassed="0" GateEnabled="0" GateThreshold="-100.0"
+                   GateAttack="10.0" GateRelease="40.0" CompressorEnabled="0" CompressorThreshold="0.0"
+                   CompressorRatio="1.0" CompressorAttack="10.0" CompressorRelease="40.0" LimiterEnabled="1"
+                   LimiterThreshold="-0.7" LimiterAttack="0.3" LimiterRelease="50.0" CompressorMakeup="0"
+                   LimiterMakeup="0">
+          <ChildProcessors/>
+          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+        </Processor>
         <Processor Type="Analyser" ID="Spectrum" Bypassed="0" PreviewType="4" BufferSize="8192">
           <ChildProcessors/>
         </Processor>

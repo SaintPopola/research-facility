@@ -245,13 +245,15 @@ own (most sounds have none). Routings are saved with the Set.
 ## 8. Effects
 
 One master chain serves the whole plugin: drive, master filter, an EQ colour stage, chorus, tempo delay,
-reverb. Each mode drives it differently:
+reverb, then the output ceiling: two look-ahead limiters that keep peaks under -0.3 dBFS (true peak) in every
+mode, so dense chords or a maxed GRIT never clip your interface. Below the ceiling they change nothing; their
+look-ahead delays the output by 1.3 ms. Each mode drives the chain differently:
 
 | Mode | Who controls the chain |
 |---|---|
 | PLAY, SHAPE, MOD | The eight macros (section 5). The EQ colour stage (a small lift at 120 Hz and 9 kHz) is on. |
 | LOOPS | The five LOOP FX knobs: TONE (filter), SPACE (reverb), ECHO (delay), ATTACK and RELEASE (loop envelope). Drive, PUMP, chorus, filter drift and the EQ colour are off. |
-| SAMPLES | Everything is bypassed: auditions play raw. |
+| SAMPLES | Everything except the output ceiling is bypassed: auditions play raw. |
 
 The macros keep their values while you are in LOOPS or SAMPLES. Automation that arrives meanwhile is
 stored on the knobs and applied when you go back to PLAY. LOOP FX are not host parameters; they are saved
@@ -449,7 +451,7 @@ its replacement loads.
 | Hook Lab stays OFFLINE | Press START ENGINE. "Hook Lab did not answer in 30 s" means the app is not at `~/Desktop/Sweet Melody Vocal/Hook Lab.app`. |
 | Hook Lab job sits in MEM WAIT | The Mac is short of memory. Close heavy apps, or press RELEASE ENGINE between jobs. |
 | MATCH DAW: no project tempo yet | Hook Lab has no project tempo: run it inside Live (HOST TEMPO) or set up the Live bridge. |
-| The meters show PEAK | The plugin's output went above about -0.3 dBFS. Lower the sound (A LEVEL on SHAPE); Live's track fader comes after the meter. |
+| The meters show PEAK | The output went above about -0.3 dBFS even after the output ceiling, so the sound is extremely hot. Lower it (A LEVEL on SHAPE); Live's track fader comes after the meter. |
 
 ## 14. Reference: every page and control
 
@@ -639,3 +641,4 @@ LOOP FX knobs: "LOOPS ONLY", "SAVED WITH YOUR SET"; double-click resets one knob
 - Which source and target pairs the MATRIX allows (the UI dims the others); not listed.
 - Hook Lab DCW, CAPTION and SEP TOP-K: meaning not stated in the plugin code; read from the app's `docs/API.md`.
 - There is no HOOK page inside Sweet Melody (a code comment plans one); Hook Lab is the separate plugin above. Its START path is one absolute path in the code (this Mac's `~/Desktop/Sweet Melody Vocal/Hook Lab.app`).
+- Output ceiling: settings chosen on an exact Python port of the HISE 4.1.0 limiter run over renders of the 0.3.0 plug-in (-0.54 dBTP worst); the built plug-in itself not yet measured.

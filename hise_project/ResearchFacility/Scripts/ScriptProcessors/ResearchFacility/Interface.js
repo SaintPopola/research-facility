@@ -393,6 +393,26 @@ const var FX_Chorus = Synth.getEffect("Chorus");
 const var FX_Delay  = Synth.getEffect("Space Delay");
 const var FX_Reverb = Synth.getEffect("Master Reverb");
 const var FX_Air    = Synth.getEffect("Air EQ");     // +2.5 dB @ 120 Hz, +2 dB @ 9 kHz: instrument colour only (doc 23 B8)
+// docs/32 E4 output ceiling: two look-ahead limiters end the master chain (-1.2 dB / 1 ms, then
+// -0.7 dB / 0.3 ms), measured -0.54 dBTP on the hottest macro setting and with 3 dB more on top.
+// Their 1.3 ms look-ahead is the only latency. HISE 4.1.0 Dynamics sizes the look-ahead only when
+// the attack is set, which happens at 44.1 kHz before the host prepares (at 96 kHz that let peaks
+// reach -0.12 dBTP), so the attack is set again whenever the sample rate changes.
+const var FX_CEIL = [Synth.getEffect("Ceiling 1"), Synth.getEffect("Ceiling 2")];
+const var CEIL_ATT = [1.0, 0.3];
+const var CEIL_SR = [0.0];
+inline function syncCeiling()
+{
+    local sr = Engine.getSampleRate();
+    if (sr <= 0 || sr == CEIL_SR[0]) return;
+    CEIL_SR[0] = sr;
+    local i = 0;
+    for (i = 0; i < FX_CEIL.length; i++)
+        FX_CEIL[i].setAttribute(FX_CEIL[i].getAttributeIndex("LimiterAttack"), CEIL_ATT[i]);
+}
+const var CeilClock = Engine.createTimerObject();
+CeilClock.setTimerCallback(function() { syncCeiling(); });
+CeilClock.startTimer(500);
 const var M_Amp     = Synth.getModulator("Amp Env");
 const var M_SubEnv  = Synth.getModulator("Sub Env");
 const var M_Vel     = Synth.getModulator("Vel Gain");
@@ -5661,6 +5681,14 @@ inline function selfTest()
     applyDeep("CutoffKnob", 20000);
     if (!FX_VFilter.isBypassed()) ok = false;
     applyFeel();
+    // docs/32 E4: both output ceilings on (in every mode the test visited), attack re-applied
+    CEIL_SR[0] = -1.0;
+    syncCeiling();
+    local clim = FX_CEIL[0].getAttributeIndex("LimiterEnabled");
+    if (FX_CEIL[0].isBypassed() || FX_CEIL[1].isBypassed() || FX_CEIL[0].getAttribute(clim) < 0.5 || FX_CEIL[1].getAttribute(clim) < 0.5
+        || Math.abs(FX_CEIL[1].getAttribute(FX_CEIL[1].getAttributeIndex("LimiterThreshold")) + 0.7) > 0.01
+        || Math.abs(FX_CEIL[0].getAttribute(FX_CEIL[0].getAttributeIndex("LimiterAttack")) - 1.0) > 0.01)
+    { ok = false; Console.print("RF selftest output ceiling"); }
     local tso = LoopSampler.getTimestretchOptions();
     if (tso.Mode != "TempoSynced") ok = false;
     local tst = Math.pow(2.0, 0.5) + Math.log(10.0) + Math.sin(1.0) + Math.cos(1.0) + Math.abs(-1.0);
