@@ -83,9 +83,65 @@ def P(id, name, cat, tags, gen, gp, m, v, z, dur, loop, desc, vl=1, d=None, mod=
     excitation from soften(); layer 2 is the recipe as written.
     d = optional SHAPE-page values {componentId: value}, checked against
     scripts/deep_params.json (missing ids keep the registry default).
-    mod = optional mod-matrix rows [{"Source", "Target", "Intensity", "Mode", "Inverted"}]."""
+    mod = optional mod-matrix rows [{"Source", "Target", "Intensity", "Mode", "Inverted"}], or
+    {"rows": [...], "src": {...}} when the preset also sets its MOD page sources (see split_mod)."""
+    rows, ms = split_mod(id, mod)
     return dict(id=id, name=name, cat=cat, tags=tags, gen=gen, gp=gp, m=m, v=v,
-                z=z, dur=dur, loop=loop, desc=desc, vl=vl, d=d or {}, mod=mod or [], rr=rr)
+                z=z, dur=dur, loop=loop, desc=desc, vl=vl, d=d or {}, mod=rows, ms=ms, rr=rr)
+
+
+# HISE 4.1.0 TempoSyncer names (HISE_USE_EXTENDED_TEMPO_VALUES off): a synced LFO's
+# MOD page RATE knob is index / 18. "D" is HISE's name for dotted (x1.5).
+TEMPO_NAMES = ["1/1", "1/2D", "1/2", "1/2T", "1/4D", "1/4", "1/4T", "1/8D", "1/8", "1/8T",
+               "1/16D", "1/16", "1/16T", "1/32D", "1/32", "1/32T", "1/64D", "1/64", "1/64T"]
+LFO_WAVE_NAMES = ["sine", "triangle", "saw", "square", "random"]    # MOD page WAVE 0..4 = WaveFormType 1..5
+MOD_SRC_PREFIX = {"LFO 1": "Lfo1", "LFO 2": "Lfo2", "LFO 3": "Lfo3", "LFO 4": "Lfo4", "Env 2": "Env2", "Env 3": "Env3"}
+ENV_FIELDS = {"a": ("A", 0, 3000), "d": ("D", 5, 10000), "s": ("S", -100, 0), "r": ("R", 5, 10000)}
+
+
+def split_mod(pid: str, mod) -> tuple[list, dict]:
+    """Recipe "mod" -> (matrix rows, MOD page source values).
+
+    A list is matrix rows only (sources keep their defaults). A dict is
+    {"rows": [...], "src": {source: settings}} where settings are
+      LFO 1..4: {"rate": "1/8" (host-synced, any TEMPO_NAMES entry) or a number in Hz (free, 0.05..20),
+                 "wave": one of LFO_WAVE_NAMES, "fade": ms 0..3000}
+      Env 2/3:  {"a": ms, "d": ms, "s": dB, "r": ms}
+    The values come back keyed by MOD page component id (Lfo1Rate, Lfo1Sync, Env2A, ...), which the
+    plug-in applies on preset load after resetting every source to its default."""
+    if mod is None:
+        return [], {}
+    if isinstance(mod, list):
+        return list(mod), {}
+    assert isinstance(mod, dict) and set(mod) <= {"rows", "src"}, f"{pid}: mod is a row list or {{rows, src}}"
+    ms = {}
+    for src, cfg in mod.get("src", {}).items():
+        assert src in MOD_SRC_PREFIX, f"{pid}: mod src {src!r} must be one of {sorted(MOD_SRC_PREFIX)}"
+        pre = MOD_SRC_PREFIX[src]
+        if pre.startswith("Lfo"):
+            assert set(cfg) <= {"rate", "wave", "fade"}, f"{pid}: {src} settings are rate, wave, fade"
+            rate = cfg.get("rate")
+            if isinstance(rate, str):
+                assert rate in TEMPO_NAMES, f"{pid}: {src} rate {rate!r} must be one of {TEMPO_NAMES}"
+                ms[pre + "Sync"] = 1
+                ms[pre + "Rate"] = round(TEMPO_NAMES.index(rate) / 18.0, 4)
+            elif rate is not None:
+                assert 0.05 <= float(rate) <= 20.0, f"{pid}: {src} free rate {rate} Hz outside 0.05..20"
+                ms[pre + "Sync"] = 0
+                ms[pre + "Rate"] = round(math.log(float(rate) / 0.05) / math.log(400.0), 6)
+            if "wave" in cfg:
+                assert cfg["wave"] in LFO_WAVE_NAMES, f"{pid}: {src} wave must be one of {LFO_WAVE_NAMES}"
+                ms[pre + "Wave"] = LFO_WAVE_NAMES.index(cfg["wave"])
+            if "fade" in cfg:
+                assert 0 <= cfg["fade"] <= 3000, f"{pid}: {src} fade ms 0..3000"
+                ms[pre + "Fade"] = cfg["fade"]
+        else:
+            assert set(cfg) <= set(ENV_FIELDS), f"{pid}: {src} settings are a, d, s, r"
+            for k, val in cfg.items():
+                suffix, lo, hi = ENV_FIELDS[k]
+                assert lo <= val <= hi, f"{pid}: {src} {k} {val} outside {lo}..{hi}"
+                ms[pre + suffix] = val
+    return list(mod.get("rows", [])), ms
 
 
 def V(atk=5, rel=600, reso=0.9, vel=0.5, lfo=0.2, dly="1/8D", subdec=1200, subsus=-30, trim=0.0):
@@ -718,7 +774,8 @@ PRESETS = [
 # Instrument packs: extra recipes as JSON in assets/packs/instruments/*.json.
 # Each file is {"pack": "<pack name>", "presets": [<recipe>, ...]} where a
 # recipe has the same fields as P(): id, name, cat, tags, gen, gp, m, v, z,
-# dur, loop, desc and optional vl (1|2) and d (SHAPE values). v uses V() keys
+# dur, loop, desc and optional vl (1|2), d (SHAPE values) and mod (matrix rows,
+# or {rows, src} with LFO / envelope settings: see split_mod). v uses V() keys
 # and missing ones take V() defaults. Files load in name order, and the
 # recipes are appended to PRESETS, so build_loop_lines.py can use them too.
 # ---------------------------------------------------------------------------
@@ -1574,7 +1631,7 @@ def bank_records() -> list[dict]:
         check_mod(p["id"], p.get("mod", []))
         recs.append(dict(id=p["id"], name=p["name"], cat=p["cat"], tags=p["tags"],
                          map=f"SIG_{p.get('map') or p['id']}", m=[round(x, 4) for x in p["m"]], v=p["v"],
-                         desc=p["desc"], d=p.get("d", {}), mod=p.get("mod", [])))
+                         desc=p["desc"], d=p.get("d", {}), mod=p.get("mod", []), ms=p.get("ms", {})))
     recs.extend(legacy_presets())
     return recs
 
@@ -1593,6 +1650,8 @@ def write_bank_data(recs) -> None:
             js_recs[-1]["d"] = r["d"]
         if r.get("mod"):
             js_recs[-1]["mod"] = r["mod"]
+        if r.get("ms"):
+            js_recs[-1]["ms"] = r["ms"]
     lines = [
         "// AUTO-GENERATED by scripts/build_signature_bank.py - do not edit by hand.",
         "// Research Facility factory bank: every sound the browser can load.",

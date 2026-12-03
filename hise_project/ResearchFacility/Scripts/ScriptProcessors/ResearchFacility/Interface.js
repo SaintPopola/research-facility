@@ -4963,6 +4963,18 @@ inline function applyPresetMod(p)
         MOD_COMP[mp[0]].setValue(mp[7]);
         applyModParam(mp[0], mp[7]);
     }
+    if (isDefined(p.ms))                              // the preset's own sources (docs/32 E1): a wobble's
+    {                                                 // synced LFO rate and wave, envelope times
+        for (i = 0; i < MOD_PARAMS.length; i++)
+        {
+            local msid = MOD_PARAMS[i][0];
+            if (isDefined(p.ms[msid]))
+            {
+                MOD_COMP[msid].setValue(p.ms[msid]);
+                applyModParam(msid, p.ms[msid]);
+            }
+        }
+    }
     Matrix.clearAllConnections();
     if (isDefined(p.mod))
     {
@@ -5634,6 +5646,16 @@ inline function selfTest()
     Matrix.clearAllConnections();
     refreshConns();
     if (CONNS.length != 0) ok = false;
+    // docs/32 E1: a preset brings its own sources (wobble = synced 1/8T square into CUTOFF);
+    // loading the next preset puts every source back to its default
+    local wob = {"ms": {"Lfo1Rate": 9 / 18.0, "Lfo1Sync": 1, "Lfo1Wave": 3, "Env2D": 250},
+                 "mod": [{"Source": "LFO 1", "Target": "Cutoff", "Intensity": 0.6, "Mode": "Bipolar", "Inverted": false}]};
+    applyPresetMod(wob);
+    if (lfoRateText(0) != "1/8T" || MOD_MODS[0].getAttribute(LFO_IDX[0][1]) != 1 || Math.round(MOD_MODS[0].getAttribute(LFO_IDX[0][0])) != 9
+        || MOD_MODS[0].getAttribute(LFO_IDX[0][2]) != 4 || MV.Env2D != 250 || CONNS.length != 1)
+    { ok = false; Console.print("RF selftest preset mod sources " + lfoRateText(0) + " wave " + MOD_MODS[0].getAttribute(LFO_IDX[0][2]) + " conns " + CONNS.length); }
+    applyPresetMod(FACTORY_BANK[S.cur]);
+    if (lfoRateText(0) != "1/4" || MV.Lfo1Wave != 0 || MV.Env2D != 600) { ok = false; Console.print("RF selftest preset mod reset " + lfoRateText(0)); }
     applyDeep("CutoffKnob", 1200);
     if (FX_VFilter.isBypassed()) ok = false;
     applyDeep("CutoffKnob", 20000);
