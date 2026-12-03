@@ -1,0 +1,1019 @@
+{
+ "doc": "Melody rules for the MELODY page (docs/32 section 3). scripts/melody_gen.py is the reference generator; the plug-in's CREATE tab is a port of it and must give identical notes for the same inputs and seed. Rhythm cells: one bar, 'x' = note starts, '-' = the previous note holds, '.' = rest; g = steps per bar (16 = 16ths, 12 = 8th triplets, 24 = 16th triplets). Progressions use degrees of the chosen scale (lower case = as the scale gives it; a trailing 7 adds the seventh). Ranges are MIDI note numbers (60 = C3 in the plug-in's naming).",
+ "scales": {
+  "minor": [
+   0,
+   2,
+   3,
+   5,
+   7,
+   8,
+   10
+  ],
+  "major": [
+   0,
+   2,
+   4,
+   5,
+   7,
+   9,
+   11
+  ],
+  "dorian": [
+   0,
+   2,
+   3,
+   5,
+   7,
+   9,
+   10
+  ],
+  "phrygian": [
+   0,
+   1,
+   3,
+   5,
+   7,
+   8,
+   10
+  ],
+  "harmonic_minor": [
+   0,
+   2,
+   3,
+   5,
+   7,
+   8,
+   11
+  ],
+  "minor_pent": [
+   0,
+   3,
+   5,
+   7,
+   10
+  ],
+  "major_pent": [
+   0,
+   2,
+   4,
+   7,
+   9
+  ],
+  "phrygian_dominant": [
+   0,
+   1,
+   4,
+   5,
+   7,
+   8,
+   10
+  ],
+  "hungarian_minor": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "moods": {
+  "dark": {
+   "scale": "phrygian",
+   "vel": 104,
+   "shift": -2
+  },
+  "sad": {
+   "scale": "minor",
+   "vel": 88,
+   "shift": 0
+  },
+  "dreamy": {
+   "scale": "dorian",
+   "vel": 82,
+   "shift": 2
+  },
+  "happy": {
+   "scale": "major",
+   "vel": 100,
+   "shift": 2
+  },
+  "aggressive": {
+   "scale": "harmonic_minor",
+   "vel": 116,
+   "shift": -2
+  },
+  "haunted": {
+   "scale": "hungarian_minor",
+   "vel": 84,
+   "shift": 0
+  },
+  "sinister": {
+   "scale": "phrygian_dominant",
+   "vel": 96,
+   "shift": -2
+  }
+ },
+ "roles": {
+  "lead": {
+   "lo": 60,
+   "hi": 84,
+   "density": 1.0,
+   "legato": 0.9
+  },
+  "arp": {
+   "lo": 60,
+   "hi": 86,
+   "density": 1.0,
+   "legato": 0.6
+  },
+  "bass": {
+   "lo": 28,
+   "hi": 52,
+   "density": 0.9,
+   "legato": 0.85
+  },
+  "counter": {
+   "lo": 55,
+   "hi": 76,
+   "density": 0.55,
+   "legato": 1.0
+  },
+  "chords": {
+   "lo": 52,
+   "hi": 76,
+   "density": 0.6,
+   "legato": 0.95
+  }
+ },
+ "genres": {
+  "dubstep": {
+   "bpm": 140,
+   "swing": 0.0,
+   "scale": "phrygian",
+   "max_leap": 12,
+   "nct": 0.15,
+   "octave_pop": 0.35,
+   "triplets": 0.3,
+   "form": [
+    "A",
+    "A",
+    "B",
+    "A2"
+   ],
+   "progressions": [
+    [
+     "i",
+     "i",
+     "VI",
+     "VII"
+    ],
+    [
+     "i",
+     "ii",
+     "i",
+     "VII"
+    ],
+    [
+     "i",
+     "VI",
+     "iv",
+     "v"
+    ],
+    [
+     "i",
+     "i",
+     "iv",
+     "VI"
+    ]
+   ],
+   "cells": [
+    {
+     "g": 16,
+     "p": "x-------..x.x...",
+     "d": 0.3
+    },
+    {
+     "g": 16,
+     "p": "x---..x...x-x-..",
+     "d": 0.5
+    },
+    {
+     "g": 16,
+     "p": "x-x...x.x-..x.x.",
+     "d": 0.7
+    },
+    {
+     "g": 24,
+     "p": "x-----..x.x.x-----x.x.x.",
+     "d": 0.8
+    },
+    {
+     "g": 16,
+     "p": "x.x.x...x-x.xx.x",
+     "d": 0.95
+    }
+   ],
+   "contours": [
+    "riff",
+    "wave",
+    "fall"
+   ]
+  },
+  "riddim": {
+   "bpm": 150,
+   "swing": 0.0,
+   "scale": "minor",
+   "max_leap": 12,
+   "nct": 0.05,
+   "octave_pop": 0.5,
+   "triplets": 0.4,
+   "form": [
+    "A",
+    "A",
+    "A",
+    "A2"
+   ],
+   "progressions": [
+    [
+     "i",
+     "i",
+     "i",
+     "i"
+    ],
+    [
+     "i",
+     "i",
+     "VI",
+     "i"
+    ],
+    [
+     "i",
+     "VII",
+     "i",
+     "VI"
+    ]
+   ],
+   "cells": [
+    {
+     "g": 16,
+     "p": "x...x...x...x...",
+     "d": 0.4
+    },
+    {
+     "g": 12,
+     "p": "x.xx.xx.xx.x",
+     "d": 0.7
+    },
+    {
+     "g": 16,
+     "p": "x.x.x.x...x.x.x.",
+     "d": 0.7
+    },
+    {
+     "g": 24,
+     "p": "x.x.x...x.x.x...x.x.x.x.",
+     "d": 0.9
+    }
+   ],
+   "contours": [
+    "riff"
+   ]
+  },
+  "future_bass": {
+   "bpm": 150,
+   "swing": 0.0,
+   "scale": "major",
+   "max_leap": 9,
+   "nct": 0.25,
+   "octave_pop": 0.15,
+   "triplets": 0.15,
+   "form": [
+    "A",
+    "A2",
+    "B",
+    "A2"
+   ],
+   "progressions": [
+    [
+     "IV",
+     "V",
+     "iii",
+     "vi"
+    ],
+    [
+     "vi",
+     "IV",
+     "I",
+     "V"
+    ],
+    [
+     "I",
+     "V",
+     "vi",
+     "IV"
+    ],
+    [
+     "ii7",
+     "V",
+     "I",
+     "vi"
+    ]
+   ],
+   "cells": [
+    {
+     "g": 16,
+     "p": "x--x--x---x-x---",
+     "d": 0.5
+    },
+    {
+     "g": 16,
+     "p": "x-.x-.x.x-.x-.x.",
+     "d": 0.75
+    },
+    {
+     "g": 16,
+     "p": "x---x---x-x-x---",
+     "d": 0.45
+    },
+    {
+     "g": 16,
+     "p": "x.xx.xx.x.xx.x.x",
+     "d": 0.95
+    }
+   ],
+   "contours": [
+    "arch",
+    "rise",
+    "wave"
+   ]
+  },
+  "house": {
+   "bpm": 124,
+   "swing": 0.1,
+   "scale": "minor",
+   "max_leap": 7,
+   "nct": 0.2,
+   "octave_pop": 0.2,
+   "triplets": 0.0,
+   "form": [
+    "A",
+    "A",
+    "A2",
+    "B"
+   ],
+   "progressions": [
+    [
+     "i7",
+     "iv7",
+     "i7",
+     "v7"
+    ],
+    [
+     "i",
+     "VI",
+     "VII",
+     "i"
+    ],
+    [
+     "ii7",
+     "v7",
+     "i7",
+     "i7"
+    ]
+   ],
+   "cells": [
+    {
+     "g": 16,
+     "p": "..x...x...x...x.",
+     "d": 0.4
+    },
+    {
+     "g": 16,
+     "p": "x..x..x...x..x..",
+     "d": 0.55
+    },
+    {
+     "g": 16,
+     "p": "..x.x.x...x.x.xx",
+     "d": 0.8
+    }
+   ]
+  },
+  "garage": {
+   "bpm": 132,
+   "swing": 0.45,
+   "scale": "minor",
+   "max_leap": 7,
+   "nct": 0.25,
+   "octave_pop": 0.2,
+   "triplets": 0.0,
+   "form": [
+    "A",
+    "B",
+    "A",
+    "B2"
+   ],
+   "progressions": [
+    [
+     "i7",
+     "VImaj7",
+     "iv7",
+     "v7"
+    ],
+    [
+     "i7",
+     "iv7",
+     "VII",
+     "III"
+    ]
+   ],
+   "cells": [
+    {
+     "g": 16,
+     "p": "x..x..x.x..x..x.",
+     "d": 0.6
+    },
+    {
+     "g": 16,
+     "p": "x...x.x..x..x...",
+     "d": 0.5
+    },
+    {
+     "g": 16,
+     "p": "x.xx..x.x.x..x.x",
+     "d": 0.85
+    }
+   ]
+  },
+  "dnb": {
+   "bpm": 172,
+   "swing": 0.0,
+   "scale": "minor",
+   "max_leap": 9,
+   "nct": 0.2,
+   "octave_pop": 0.25,
+   "triplets": 0.0,
+   "form": [
+    "A",
+    "A2",
+    "B",
+    "A2"
+   ],
+   "progressions": [
+    [
+     "i",
+     "VI",
+     "III",
+     "VII"
+    ],
+    [
+     "i",
+     "iv",
+     "VI",
+     "v"
+    ],
+    [
+     "i",
+     "i",
+     "VI",
+     "VII"
+    ]
+   ],
+   "cells": [
+    {
+     "g": 16,
+     "p": "x-------..x-----",
+     "d": 0.25
+    },
+    {
+     "g": 16,
+     "p": "x---..x---x.....",
+     "d": 0.45
+    },
+    {
+     "g": 16,
+     "p": "x.x...x...x.x...",
+     "d": 0.65
+    }
+   ]
+  },
+  "trap": {
+   "bpm": 140,
+   "swing": 0.0,
+   "scale": "minor_pent",
+   "max_leap": 9,
+   "nct": 0.1,
+   "octave_pop": 0.2,
+   "triplets": 0.45,
+   "form": [
+    "A",
+    "A",
+    "A2",
+    "B"
+   ],
+   "progressions": [
+    [
+     "i",
+     "VI",
+     "i",
+     "VII"
+    ],
+    [
+     "i",
+     "iv",
+     "i",
+     "VI"
+    ],
+    [
+     "i",
+     "i",
+     "VI",
+     "v"
+    ]
+   ],
+   "cells": [
+    {
+     "g": 16,
+     "p": "x--x--x---x.....",
+     "d": 0.4
+    },
+    {
+     "g": 12,
+     "p": "x.xx.xx.x...",
+     "d": 0.6
+    },
+    {
+     "g": 16,
+     "p": "x-x.x-x.x.xxx-..",
+     "d": 0.8
+    },
+    {
+     "g": 24,
+     "p": "x.x.x.x-----x.x.x.x.x.x.",
+     "d": 0.95
+    }
+   ],
+   "contours": [
+    "riff",
+    "fall",
+    "wave"
+   ]
+  },
+  "neoperreo": {
+   "bpm": 95,
+   "swing": 0.0,
+   "scale": "minor",
+   "max_leap": 7,
+   "nct": 0.2,
+   "octave_pop": 0.15,
+   "triplets": 0.0,
+   "form": [
+    "A",
+    "A2",
+    "A",
+    "B"
+   ],
+   "progressions": [
+    [
+     "i",
+     "VI",
+     "III",
+     "VII"
+    ],
+    [
+     "iv7",
+     "v7",
+     "VImaj7",
+     "VII"
+    ],
+    [
+     "i",
+     "iv",
+     "VI",
+     "v"
+    ]
+   ],
+   "cells": [
+    {
+     "g": 16,
+     "p": "x..x..x.x..x..x.",
+     "d": 0.6
+    },
+    {
+     "g": 16,
+     "p": "x..x....x..x....",
+     "d": 0.4
+    },
+    {
+     "g": 16,
+     "p": "x..x..x...x.x.x.",
+     "d": 0.75
+    },
+    {
+     "g": 16,
+     "p": "..x..x..x..x.x..",
+     "d": 0.6
+    }
+   ]
+  },
+  "rnb": {
+   "bpm": 88,
+   "swing": 0.35,
+   "scale": "dorian",
+   "max_leap": 9,
+   "nct": 0.35,
+   "octave_pop": 0.05,
+   "triplets": 0.25,
+   "form": [
+    "A",
+    "B",
+    "A2",
+    "C"
+   ],
+   "progressions": [
+    [
+     "ii7",
+     "V7",
+     "Imaj7",
+     "vi7"
+    ],
+    [
+     "i7",
+     "iv7",
+     "VII7",
+     "IIImaj7"
+    ],
+    [
+     "IVmaj7",
+     "iii7",
+     "ii7",
+     "Imaj7"
+    ]
+   ],
+   "cells": [
+    {
+     "g": 16,
+     "p": "x---..x-x---....",
+     "d": 0.35
+    },
+    {
+     "g": 16,
+     "p": "..x-x-..x.x-x---",
+     "d": 0.55
+    },
+    {
+     "g": 12,
+     "p": "x.xx--x.x---",
+     "d": 0.6
+    },
+    {
+     "g": 16,
+     "p": "x.xxx-..x.xx.x--",
+     "d": 0.8
+    }
+   ]
+  },
+  "lofi": {
+   "bpm": 82,
+   "swing": 0.5,
+   "scale": "major",
+   "max_leap": 7,
+   "nct": 0.3,
+   "octave_pop": 0.05,
+   "triplets": 0.1,
+   "form": [
+    "A",
+    "A2",
+    "B",
+    "A2"
+   ],
+   "progressions": [
+    [
+     "IVmaj7",
+     "iii7",
+     "vi7",
+     "ii7"
+    ],
+    [
+     "ii7",
+     "V7",
+     "Imaj7",
+     "Imaj7"
+    ],
+    [
+     "vi7",
+     "ii7",
+     "V7",
+     "Imaj7"
+    ]
+   ],
+   "cells": [
+    {
+     "g": 16,
+     "p": "x-----..x---....",
+     "d": 0.3
+    },
+    {
+     "g": 16,
+     "p": "..x-x---..x.x---",
+     "d": 0.5
+    },
+    {
+     "g": 16,
+     "p": "x.x-..x.x-x-....",
+     "d": 0.65
+    }
+   ]
+  },
+  "dark_trap": {
+   "bpm": 145,
+   "swing": 0.0,
+   "scale": "phrygian",
+   "max_leap": 8,
+   "nct": 0.2,
+   "octave_pop": 0.1,
+   "triplets": 0.35,
+   "form": [
+    "A",
+    "A2",
+    "B",
+    "A2"
+   ],
+   "contours": [
+    "fall",
+    "wave",
+    "riff"
+   ],
+   "progressions": [
+    [
+     "i",
+     "ii",
+     "i",
+     "VII"
+    ],
+    [
+     "i",
+     "VI",
+     "ii",
+     "i"
+    ],
+    [
+     "i",
+     "iv",
+     "ii",
+     "i"
+    ],
+    [
+     "i",
+     "i",
+     "VI",
+     "ii"
+    ]
+   ],
+   "cells": [
+    {
+     "g": 16,
+     "p": "x-------x---x---",
+     "d": 0.25
+    },
+    {
+     "g": 16,
+     "p": "x-----x-----x---",
+     "d": 0.35
+    },
+    {
+     "g": 12,
+     "p": "x-----x.x.x-",
+     "d": 0.45
+    },
+    {
+     "g": 16,
+     "p": "x--x--x-x-------",
+     "d": 0.5
+    },
+    {
+     "g": 24,
+     "p": "x-----------x.x.x-----x-",
+     "d": 0.6
+    },
+    {
+     "g": 16,
+     "p": "x.x---x.x.x-x---",
+     "d": 0.75
+    }
+   ]
+  },
+  "dark_cinematic": {
+   "bpm": 96,
+   "swing": 0.0,
+   "scale": "harmonic_minor",
+   "max_leap": 8,
+   "nct": 0.3,
+   "octave_pop": 0.05,
+   "triplets": 0.1,
+   "form": [
+    "A",
+    "A2",
+    "B",
+    "A2"
+   ],
+   "contours": [
+    "fall",
+    "arch",
+    "wave"
+   ],
+   "progressions": [
+    [
+     "i",
+     "VI",
+     "ii",
+     "V"
+    ],
+    [
+     "i",
+     "ii",
+     "i",
+     "V7"
+    ],
+    [
+     "i",
+     "iv",
+     "VI",
+     "V"
+    ],
+    [
+     "i",
+     "i",
+     "VI",
+     "V"
+    ],
+    [
+     "iv",
+     "i",
+     "ii",
+     "V"
+    ]
+   ],
+   "cells": [
+    {
+     "g": 16,
+     "p": "x-------x-------",
+     "d": 0.2
+    },
+    {
+     "g": 16,
+     "p": "x-----x-x-------",
+     "d": 0.35
+    },
+    {
+     "g": 16,
+     "p": "x---x---x-x-x---",
+     "d": 0.55
+    },
+    {
+     "g": 12,
+     "p": "x-----x-x-x-",
+     "d": 0.45
+    },
+    {
+     "g": 16,
+     "p": "x-x-x---x-x-x-x-",
+     "d": 0.75
+    }
+   ]
+  },
+  "dark_exotic": {
+   "bpm": 100,
+   "swing": 0.0,
+   "scale": "phrygian_dominant",
+   "max_leap": 7,
+   "nct": 0.35,
+   "octave_pop": 0.05,
+   "triplets": 0.2,
+   "form": [
+    "A",
+    "A2",
+    "B",
+    "A2"
+   ],
+   "contours": [
+    "wave",
+    "fall",
+    "arch"
+   ],
+   "progressions": [
+    [
+     "i",
+     "ii",
+     "i",
+     "ii"
+    ],
+    [
+     "i",
+     "ii",
+     "vii",
+     "i"
+    ],
+    [
+     "i",
+     "vi",
+     "ii",
+     "i"
+    ],
+    [
+     "iv",
+     "ii",
+     "i",
+     "i"
+    ]
+   ],
+   "cells": [
+    {
+     "g": 16,
+     "p": "x---x-x-x-------",
+     "d": 0.35
+    },
+    {
+     "g": 16,
+     "p": "x.xx--x.x-x-----",
+     "d": 0.55
+    },
+    {
+     "g": 12,
+     "p": "x.xx--x---x-",
+     "d": 0.5
+    },
+    {
+     "g": 16,
+     "p": "x-x.x-x.x-x.xx--",
+     "d": 0.8
+    }
+   ]
+  },
+  "dark_lullaby": {
+   "bpm": 96,
+   "swing": 0.0,
+   "scale": "hungarian_minor",
+   "max_leap": 9,
+   "nct": 0.25,
+   "octave_pop": 0.1,
+   "triplets": 0.2,
+   "form": [
+    "A",
+    "A2",
+    "A",
+    "B"
+   ],
+   "contours": [
+    "arch",
+    "wave",
+    "fall"
+   ],
+   "progressions": [
+    [
+     "i",
+     "iv",
+     "i",
+     "V"
+    ],
+    [
+     "i",
+     "VI",
+     "iv",
+     "V"
+    ],
+    [
+     "i",
+     "i",
+     "iv",
+     "V"
+    ]
+   ],
+   "cells": [
+    {
+     "g": 16,
+     "p": "x-x-x-x-x-x-x---",
+     "d": 0.6
+    },
+    {
+     "g": 12,
+     "p": "x-xx-xx-xx--",
+     "d": 0.65
+    },
+    {
+     "g": 16,
+     "p": "x---x-x-x---x---",
+     "d": 0.4
+    },
+    {
+     "g": 16,
+     "p": "x-------x-x-x---",
+     "d": 0.3
+    }
+   ]
+  }
+ }
+}

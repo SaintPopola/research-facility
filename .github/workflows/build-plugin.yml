@@ -48,6 +48,7 @@ jobs:
           "$RUNNER_TEMP/sigvenv/bin/python" scripts/ci/check_flagship_qa.py    # docs/27 bar on every flagship preset
           python3 scripts/ci/check_name_collisions.py
           python3 scripts/ci/check_licence_boundary.py
+          python3 scripts/build_melody_bank.py --check   # docs/32: MelodyBank.js = melody_gen.py on the parity cases
           # the committed browser data + sample maps must match what the renderer produces
           git diff --exit-code -- hise_project/ResearchFacility/Scripts/FactoryBank.js hise_project/ResearchFacility/Scripts/DeepParams.js hise_project/ResearchFacility/Scripts/LoopBank.js hise_project/ResearchFacility/SampleMaps \
             || { echo "ERROR: generated bank data differs from the committed files"; exit 1; }
