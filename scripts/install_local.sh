@@ -11,7 +11,7 @@
 # 5. checks that every sample the run's sample maps name is installed (renders if not)
 # 6. records the build in AppData/installed_build.txt, flushes the AU cache, runs `auval -strict`
 # Refuses while Ableton Live runs (overwriting a loaded plug-in binary crashes the host);
-# FORCE=1 overrides.
+# FORCE=1 overrides. HOOKLAB=0 leaves the installed Hook Lab alone (same version in this run).
 set -euo pipefail
 
 RUN="${1:?usage: install_local.sh <github-run-id>}"
@@ -57,8 +57,10 @@ for b in "$VST3_DIR/Sweet Melody.vst3" "$AU_DIR/Sweet Melody.component"; do
   codesign --force --deep -s - "$b"
 done
 
-# Hook Lab (second plugin, same run) when the run built it
-if gh run download "$RUN" --repo SaintPopola/research-facility -n HookLab-macOS -D "$DL/hooklab" 2>/dev/null; then
+# Hook Lab (second plugin, same run) when the run built it, unless HOOKLAB=0
+if [ "${HOOKLAB:-1}" = "0" ]; then
+  echo "== Hook Lab skipped (HOOKLAB=0)"
+elif gh run download "$RUN" --repo SaintPopola/research-facility -n HookLab-macOS -D "$DL/hooklab" 2>/dev/null; then
   HL_VST3="$(find "$DL/hooklab" -name 'Hook Lab.vst3' -type d | head -1)"
   HL_AU="$(find "$DL/hooklab" -name 'Hook Lab.component' -type d | head -1)"
   if [ -d "$HL_VST3" ] && [ -d "$HL_AU" ]; then
