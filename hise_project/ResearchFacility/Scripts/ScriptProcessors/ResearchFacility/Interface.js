@@ -1107,7 +1107,6 @@ inline function viewIndex()
 const var Header = Content.addPanel("Header", LAYOUT.header[0], LAYOUT.header[1]);
 Content.setPropertiesFromJSON("Header", {"width": LAYOUT.header[2], "height": LAYOUT.header[3], "allowCallbacks": "Clicks & Hover"});
 Header.data.hover = "";
-Header.loadImage("{PROJECT_FOLDER}sm_logo.png", "logo");
 
 inline function pad3(n)
 {
@@ -1433,7 +1432,6 @@ Content.setPropertiesFromJSON("OutPanel", {"width": LAYOUT.out[2], "height": LAY
     "allowCallbacks": "Clicks & Hover", "saveInPreset": false});
 OutPanel.data.hot = false;
 OutPanel.data.down = false;
-OutPanel.loadImage("{PROJECT_FOLDER}vm_push_red_2x.png", "push");     // 48x96: up, down
 OutPanel.setPaintRoutine(function(g)
 {
     // docs/33: PREVIEW is the one glowing primary control (heaven indigo fill, soft glow)
@@ -2238,9 +2236,6 @@ VisGlass.setPaintRoutine(function(g)
     g.setColour(0xFF0B0B0C);
     g.fillPath(GLASS_CORNERS, [0, 0, 720, 292]);
 });
-Visualiser.loadImage("{PROJECT_FOLDER}sm_stage_plate.png", "stage");   // 1440x584 opaque plate (scripts/build_stage_assets.py)
-Visualiser.loadImage("{PROJECT_FOLDER}sm_led_mesh.png", "mesh");       // 1024x312 LED seams, 1:1 on the wall
-Visualiser.loadImage("{PROJECT_FOLDER}sm_orb_strip.png", "orb");      // ORB wall content (VELVET rigs)
 
 inline function noteToX(n)
 {
@@ -2490,13 +2485,6 @@ MacroCard.data.hover = "";
 
 const var knobLaf = Content.createLocalLookAndFeel();
 // Blender strips (docs/28 Phase 4): 16 frames over one flute / knurl period, vertical
-knobLaf.loadImage("{PROJECT_FOLDER}vm_knob_l_2x.png", "skL");     // 144 px frames: K1 XL 72, L 56
-knobLaf.loadImage("{PROJECT_FOLDER}vm_knob_s_2x.png", "skS");     // 72 px frames:  K1 S 36
-knobLaf.loadImage("{PROJECT_FOLDER}vm_collet_l_2x.png", "clL");   // 144 px frames: K2 CXL 72, CL 56
-knobLaf.loadImage("{PROJECT_FOLDER}vm_collet_s_2x.png", "clS");   // 80 px frames:  K2 CM 40, CS 34
-knobLaf.loadImage("{PROJECT_FOLDER}vm_ptr_l_2x.png", "ptrL");     // 96 px frames:  K3 pointer, 61 angles -150..+150 at 5 deg
-knobLaf.loadImage("{PROJECT_FOLDER}vm_k4_l_2x.png", "k4L");       // one 144 px frame: K4 DL 56 (rotation-symmetric)
-knobLaf.loadImage("{PROJECT_FOLDER}vm_k4_s_2x.png", "k4S");       // one 80 px frame:  K4 DM 40
 // K4 stepped attenuators (docs/28b): smooth skirt + spun cap, vector line 0.55R..R, plate ticks every detent
 const var K4_IDS = ["ASemiKnob", "BendKnob", "SmpPitchKnob", "SmpLevelKnob"];
 // K3 pointer selectors (docs/28b): detent step in degrees, positions centred on 12 o'clock.
@@ -2991,8 +2979,6 @@ ReleaseKnob.setControlCallback(onRelease);
 // [id, x, y, w, h] local to the MacroCard (docs/28 BTN table)
 const var MC_BTN = [["AB", 26, 132, 36, 20], ["UNDO", 118, 130, 24, 24], ["VARIATION", 32, 182, 24, 24], ["RESET", 118, 182, 24, 24]];
 MacroCard.data.down = "";
-MacroCard.loadImage("{PROJECT_FOLDER}vm_push_red_2x.png", "push");
-MacroCard.loadImage("{PROJECT_FOLDER}vm_rocker_2x.png", "rocker");
 MacroCard.setPaintRoutine(function(g)
 {
     var k = 0;
@@ -4354,8 +4340,6 @@ const var WAVE_GLYPH = [[[0, 0.5], [0.125, 0.15], [0.25, 0], [0.375, 0.15], [0.5
                         [[0, 0.3], [0.25, 0.3], [0.25, 0.9], [0.5, 0.9], [0.5, 0.1], [0.75, 0.1], [0.75, 0.6], [1, 0.6]],
                         [[0, 0.8], [0.2, 0.2], [0.4, 0.6], [0.55, 0.1], [0.8, 0.9], [1, 0.4]],
                         [[0, 1], [0.25, 1], [0.25, 0.66], [0.5, 0.66], [0.5, 0.33], [0.75, 0.33], [0.75, 0], [1, 0]]];
-ModPage.loadImage("{PROJECT_FOLDER}vm_collet_s_2x.png", "clS");
-ModPage.loadImage("{PROJECT_FOLDER}vm_ptr_l_2x.png", "ptrL");
 
 inline function drawLitKey(g, r, text, on, hot, lens)
 {
@@ -4462,9 +4446,11 @@ inline function drawTrim(g, cx, cy, frac, bip, col, hot)
         g.setColour(T.cap);
         g.fillEllipse([cx - 12, cy - 12, 24, 24]);
     }
-    g.setGradientFill([Colours.mix(col, 0xFFFFFFFF, 0.25), cx - 4, cy - 5, col, cx + 9, cy + 9, true]);
+    g.setColour(0xFF0E0E12);
     g.fillEllipse([cx - 9, cy - 9, 18, 18]);
-    g.setColour(0xFF1A1A1A);
+    g.setColour(Colours.withAlpha(col, 0.8));
+    g.drawEllipse([cx - 9, cy - 9, 18, 18], 1.0);
+    g.setColour(0xFFF2F2F2);
     g.drawLine(cx + 2.0 * Math.sin(ang), cx + 8.6 * Math.sin(ang), cy - 2.0 * Math.cos(ang), cy - 8.6 * Math.cos(ang), 1.5);
     if (hot)
     {
@@ -4489,7 +4475,14 @@ inline function drawPs(g, cx, cy, mi, hot)
         else g.drawAlignedText(MODE_LEG[i], [ax + 2, ay - 5, 12, 10], "left");
     }
     local fr = Math.round((-40.0 + 40.0 * Math.max(0, mi) + 150.0) / 5.0);
-    if (ModPage.isImageLoaded("ptrL")) g.drawImage("ptrL", [cx - 11, cy - 11, 22, 22], 0, fr * 96);
+    // docs/33: vector mini switch (hub + indigo pointer) instead of the K3 strip
+    local pt = (-40.0 + 40.0 * Math.max(0, mi)) / 57.29578;
+    g.setColour(0xFF0E0E12);
+    g.fillEllipse([cx - 7, cy - 7, 14, 14]);
+    g.setColour(T.lineHi);
+    g.drawEllipse([cx - 7, cy - 7, 14, 14], 1.0);
+    g.setColour(T.accent);
+    g.drawLine(cx, cx + 9.0 * Math.sin(pt), cy, cy - 9.0 * Math.cos(pt), 2.0);
     if (hot)
     {
         g.setColour(Colours.withAlpha(T.accentHi, 0.4));

@@ -1384,8 +1384,6 @@ SmpResults.setMouseCallback(function(event)
 // ---------------------------------------------------------------- AUDITION 3U (720 x 199, docs/28b)
 const var SmpAudition = Content.addPanel("SmpAudition", LAYOUT.smpAud[0], LAYOUT.smpAud[1]);
 Content.setPropertiesFromJSON("SmpAudition", {"width": 720, "height": 199, "allowCallbacks": "Clicks, Hover & Dragging", "visible": false});
-SmpAudition.loadImage("{PROJECT_FOLDER}vm_push_red_2x.png", "push");
-SmpResults.loadImage("{PROJECT_FOLDER}vm_push_red_2x.png", "push");
 
 // audition controls are real knobs now (docs/28b): K3 pointers for SPEED / OCT / SONG KEY,
 // K4 stepped knobs for PITCH (-6..+6 st) and LEVEL (-24..+12 dB). Session state stays in
