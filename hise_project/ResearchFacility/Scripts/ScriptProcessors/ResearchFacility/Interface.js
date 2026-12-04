@@ -60,70 +60,70 @@ include("BuildInfo.js");       // BUILD_SHA: stamped by CI, "dev" in a local che
 
 
 // ============================================================================
-// DESIGN TOKENS  -  docs/28 vintage presentation panel (replaces Porcelain Lab)
+// DESIGN TOKENS  -  docs/33 LIFTED x futuristic (values), on the docs/28 key names
 // Black etched panel, warm-white silkscreen, amber lamps, cream patch cards, wood
 // cheeks. One key light from the upper left. Ratios are WCAG 2.x against panel bg
 // unless named. Key names are unchanged so every T.* use restyles in place.
 // ============================================================================
 const var T = {
     // ---- panel and surfaces
-    "bg":        0xFF1E1D1B,   // panel base
-    "bgHi":      0xFF292725,   // top-lit band (tilt cue)
-    "bgLo":      0xFF161514,
+    "bg":        0xFF050505,   // panel base
+    "bgHi":      0xFF0B0B0E,   // top-lit band (tilt cue)
+    "bgLo":      0xFF050505,
     "s1":        0x001E1D1B,   // transparent on purpose: leftover card fills vanish, the panel shows
-    "s2":        0xFF2A2826,
-    "s3":        0xFF34312E,
-    "well":      0xFF0E0D0C,
-    "line":      0xFF5A564D,   // 2.30, decorative hairlines and dividers only
-    "lineHi":    0xFF7D786C,   // 3.83, outlines that identify a control
+    "s2":        0xFF0B0B0E,
+    "s3":        0xFF141418,
+    "well":      0xFF08080A,
+    "line":      0xFF1C1C21,   // 2.30, decorative hairlines and dividers only
+    "lineHi":    0xFF2A2A31,   // 3.83, outlines that identify a control
 
     // ---- silkscreen ink
-    "txt":       0xFFE8E4D8,   // 13.25 (never pure white)
-    "dim":       0xFFB5AF9F,   // 7.70 scale numerals, secondary labels
-    "faint":     0xFF8E887B,   // 4.78 units and captions
-    "mute":      0xFF55514A,   // disabled only
+    "txt":       0xFFF2F2F2,   // 13.25 (never pure white)
+    "dim":       0xFFB9B9C0,   // 7.70 scale numerals, secondary labels
+    "faint":     0xFF8A8A8A,   // 4.78 units and captions
+    "mute":      0xFF3A3A42,   // disabled only
 
     // ---- amber accent (lamps, selection, live rings)
-    "accent":    0xFFF2A93B,   // 8.43
-    "accentHi":  0xFFFFBE4D,
-    "accentInk": 0xFFFFBE4D,   // 11.77 on well, hover values
-    "onAccent":  0xFF1A1208,
-    "glow":      0xFFFFB347,   // amber phosphor inside glass only (vintage scope)
-    "glowCore":  0xFFFFE2B0,
-    "accentOnFrame": 0xFFF2A93B,
+    "accent":    0xFF6E78FF,   // 8.43
+    "accentHi":  0xFF8C94FF,
+    "accentInk": 0xFF8C94FF,   // 11.77 on well, hover values
+    "onAccent":  0xFFF2F2F2,
+    "glow":      0xFF6E78FF,   // amber phosphor inside glass only (vintage scope)
+    "glowCore":  0xFFDADCF5,
+    "accentOnFrame": 0xFF6E78FF,
 
     // ---- frame, tapes, caps
-    "frame":     0xFF1E1D1B,
-    "frameHi":   0xFF2A2826,
-    "frameDeep": 0xFF121110,
-    "onFrame":   0xFFE8E4D8,
-    "onFrameDim":0xFFB5AF9F,
+    "frame":     0xFF050505,
+    "frameHi":   0xFF0B0B0E,
+    "frameDeep": 0xFF030304,
+    "onFrame":   0xFFF2F2F2,
+    "onFrameDim":0xFFB9B9C0,
     "tape":      0x00000000,   // tapes vanish; their titles read as silk sub-heads
-    "onTape":    0xFFE8E4D8,
-    "onTapeDim": 0xFF8E887B,
-    "cap":       0xFF0C0D0D,   // knob skirt
-    "capHi":     0xFF2A2B2E,
-    "pointer":   0xFFE8E4D8,   // index line
-    "capLight":  0xFFF4F2EC,   // spun aluminium cap light
-    "capRing":   0xFF7F8084,
-    "pointerDark":0xFF0C0D0D,
+    "onTape":    0xFFF2F2F2,
+    "onTapeDim": 0xFF8A8A8A,
+    "cap":       0xFF0E0E12,   // knob skirt
+    "capHi":     0xFF24242A,
+    "pointer":   0xFFF2F2F2,   // index line
+    "capLight":  0xFFF2F2F2,   // spun aluminium cap light
+    "capRing":   0xFF2A2A31,
+    "pointerDark":0xFF0E0E12,
 
     // ---- smoked glass (unchanged: STAGE and CRT insets)
-    "glass":     0xFF13171C,
-    "glassHi":   0xFF1C2228,
-    "glassLine": 0xFF2A3139,
-    "glassDim":  0xFF7F8A96,
-    "onGlass":   0xFFE8ECEF,
+    "glass":     0xFF030304,
+    "glassHi":   0xFF0B0B0E,
+    "glassLine": 0xFF1C1C21,
+    "glassDim":  0xFF8A8A8A,
+    "onGlass":   0xFFF2F2F2,
 
     // ---- red LED readouts, meter states (unchanged)
-    "lcdBg":     0xFF1C0606,
-    "lcdBezel":  0xFF0D0303,
-    "lcdOff":    0xFF3B0F0E,
-    "lcdText":   0xFFFF5A4E,   // 6.33 on lcdBg
+    "lcdBg":     0xFF08080A,
+    "lcdBezel":  0xFF1C1C21,
+    "lcdOff":    0xFF141418,
+    "lcdText":   0xFFF2F2F2,   // 6.33 on lcdBg
     "warn":      0xFFFFB020,
     "clip":      0xFFFF4A3D,
-    "heart":     0xFFFF4A5E,   // 5.13
-    "focus":     0xFF7AAACF,
+    "heart":     0xFF6E78FF,   // 5.13
+    "focus":     0xFF6E78FF,
 
     // ---- modulation families: on black the ink keys take their glass values
     "mPerf":  0xFFA88CFF, "mPerfG":  0xFFA88CFF,   // 6.30
@@ -144,38 +144,38 @@ const var T = {
     "cardEdge":   0x00000000,
 
     // ---- wood (figured amber lacquer, the user's angled reference; re-pick at the swatch)
-    "woodDark":  0xFF83290D, "wood": 0xFFB6491C, "woodHi": 0xFFD7662B, "woodEdge": 0xFFB98A5A,
+    "woodDark":  0xFF050505, "wood": 0xFF08080A, "woodHi": 0xFF0B0B0E, "woodEdge": 0xFF1C1C21,
     // ---- metal
-    "alu": 0xFFC9CCCF, "aluDark": 0xFF7F8084, "brass": 0xFFB08D57,
+    "alu": 0xFF2A2A31, "aluDark": 0xFF1C1C21, "brass": 0xFF8A8A8A,
     // ---- rocker plastic and push buttons (graphics only: 3:1)
-    "rockOrange": 0xFFE06A26, "rockOrangeFaded": 0xFFF09048, "rockBlue": 0xFF3F7BAA, "rockCream": 0xFFE2DCCB,
-    "pushRed": 0xFFC8321C, "pushRedHi": 0xFFF2603E,
+    "rockOrange": 0xFF1E14E6, "rockOrangeFaded": 0xFF4D5BFF, "rockBlue": 0xFF6E78FF, "rockCream": 0xFFB9B9C0,
+    "pushRed": 0xFF1E14E6, "pushRedHi": 0xFF4D5BFF,
     // ---- lamps
-    "lampOff": 0xFF5A0E0F, "lampRed": 0xFFA11719, "lampRedGlow": 0xFFFF3B2A,
-    "lampAmber": 0xFFF2A93B, "lampAmberGlow": 0xFFFFD27A,
-    "lampGreen": 0xFF2E9E4A, "lampGreenGlow": 0xFF8CFF9A,
+    "lampOff": 0xFF1C1C21, "lampRed": 0xFFA11719, "lampRedGlow": 0xFFFF3B2A,
+    "lampAmber": 0xFF6E78FF, "lampAmberGlow": 0xFFB3B9FF,
+    "lampGreen": 0xFF2FA7C2, "lampGreenGlow": 0xFF7FE7FF,
     // ---- typed paper cards
-    "card": 0xFFE3D7BB, "cardHi": 0xFFE9DFC6, "paperEdge": 0xFFB9AC8E,
-    "cardInk": 0xFF2A221A,     // 10.96 on card
-    "cardDim": 0xFF62553F,     // 5.09 on card
-    "cardRed": 0xFF9E2A1A,     // FAV stamp
-    "felt": 0xFF101112,
+    "card": 0xFF0B0B0E, "cardHi": 0xFF101014, "paperEdge": 0xFF2A2A31,
+    "cardInk": 0xFFF2F2F2,     // 10.96 on card
+    "cardDim": 0xFF8A8A8A,     // 5.09 on card
+    "cardRed": 0xFF6E78FF,     // FAV stamp
+    "felt": 0xFF08080A,
     // ---- keys and wheels
-    "ivory": 0xFFE4E1D6, "ivoryAged": 0xFFD6D5CE, "keyBlack": 0xFF121010, "keyLabel": 0xFF5C564B,
-    "wheelGlow": 0xFFFFC27A,
+    "ivory": 0xFFE9E9EC, "ivoryAged": 0xFFDADCF5, "keyBlack": 0xFF0E0E12, "keyLabel": 0xFF55555C,
+    "wheelGlow": 0xFF6E78FF,
     // ---- VU meter
-    "vuLightTop": 0xFFF2C77A, "vuLightBot": 0xFFD99A3C, "vuInk": 0xFF2A2118, "vuNeedle": 0xFF141210, "vuRed": 0xFFB3261E,
+    "vuLightTop": 0xFF08080A, "vuLightBot": 0xFF08080A, "vuInk": 0xFF8A8A8A, "vuNeedle": 0xFFF2F2F2, "vuRed": 0xFF1E14E6,
 
     // ---- type: docs/28 OFL faces registered after makeFrontInterface
-    "FONT":    "VM Label",
-    "BOLD":    "VM Label",
-    "MONO":    "VM Type",
-    "SILK":    "VM Silk",
-    "SUB":     "VM Bold",
-    "TYPE":    "VM Type",
-    "TYPEB":   "VM Type Bold",
-    "DIGITS":  "VM Digits",
-    "ALPHA":   "VM Alpha",
+    "FONT":    "Menlo",
+    "BOLD":    "Helvetica Bold",
+    "MONO":    "Menlo",
+    "SILK":    "Menlo",
+    "SUB":     "Helvetica Bold",
+    "TYPE":    "Menlo",
+    "TYPEB":   "Helvetica Bold",
+    "DIGITS":  "Menlo",
+    "ALPHA":   "Menlo",
     "fsBrand": 15, "fsTape": 10, "fsLabel": 9, "fsValue": 10, "fsLcd": 13, "fsMin": 9,
 
     // ---- geometry (1200 x 800 base, 8px grid)
@@ -187,10 +187,10 @@ const var T = {
 // Selected rows still draw the preset NAME in T.txt. CAT_COL keeps its neon
 // values for glass-only use (stage tint S.col). LANE_COL (KEYS BASS PLUCK AIR)
 // stays as-is: 5.13-10.46:1 on T.glass, glass use only.
-const var CAT_INK = {
-    "keys":  0xFF2F5BC4, "chords": 0xFFA23D1B, "pads":  0xFF006781, "guitar": 0xFF7A5A14,
-    "plucks":0xFF8A5300, "leads":  0xFFB0205A, "bells": 0xFF00665A, "vox":    0xFF8A3DB0,
-    "bass":  0xFF4E3BA8, "archive":0xFF59616B
+const var CAT_INK = {                     // docs/33: on black the neon set reads (was the porcelain set)
+    "keys":  0xFF6E9BFF, "chords": 0xFFFF8F70, "pads":  0xFF35C6FF, "guitar": 0xFFD9B26F,
+    "plucks":0xFFFFB84C, "leads":  0xFFFF5C8A, "bells": 0xFFB7F7E9, "vox":    0xFFD98BFF,
+    "bass":  0xFF9B6CFF, "archive":0xFF8A929C
 };
 
 const var CAT_COL = {
@@ -1131,20 +1131,22 @@ inline function drawPaddle(g, r, left, hot)
 
 inline function drawPageKey(g, x, lbl, on, hot)
 {
-    g.setGradientFill([hot ? T.cardHi : T.ivory, 0, 8, on ? 0xFFC9C6BB : T.ivoryAged, 0, 44, false]);
-    g.fillRoundedRectangle([x, on ? 9 : 8, 56, 36], 3.0);
-    g.setColour(0x80000000);
-    g.drawRoundedRectangle([x + 0.5, (on ? 9 : 8) + 0.5, 55, 35], 3.0, 1.0);
-    g.setColour(on ? T.lampAmber : T.lampOff);                    // lamp lens
-    g.fillRoundedRectangle([x + 24, on ? 13 : 12, 8, 4], 1.5);
+    // docs/33 tab: Helvetica Bold caps; the current page is white with a signal-indigo bar
+    if (hot && !on)
+    {
+        g.setColour(T.s2);
+        g.fillRoundedRectangle([x, 10, 56, 32], 3.0);
+    }
+    g.setColour(on ? T.txt : (hot ? T.dim : T.faint));
+    g.setFontWithSpacing(T.BOLD, 10, 0.16);
+    g.drawFittedText(lbl, [x, 12, 56, 24], "centred", 1, 0.7);
     if (on)
     {
-        g.setColour(Colours.withAlpha(T.lampAmberGlow, 0.35));
-        g.fillRoundedRectangle([x + 21, 11, 14, 8], 3.0);
+        g.setColour(Colours.withAlpha(T.accent, 0.25));
+        g.fillRect([x + 8, 37, 40, 5]);
+        g.setColour(T.accent);
+        g.fillRect([x + 10, 39, 36, 2]);
     }
-    g.setColour(T.cardInk);
-    g.setFontWithSpacing(T.BOLD, 9, 0.08);
-    g.drawAlignedText(lbl, [x, on ? 23 : 22, 56, 14], "centred");
 }
 
 Header.setPaintRoutine(function(g)
@@ -1152,22 +1154,17 @@ Header.setPaintRoutine(function(g)
     var p = FACTORY_BANK[S.cur];
     var hv = this.data.hover;
 
-    // nameplate: brushed aluminium, engraved black-filled caps, two screws (vector until vm_nameplate)
-    g.setGradientFill([0xFFDCDEE0, 20, 11, T.aluDark, 20, 41, false]);
-    g.fillRoundedRectangle([20, 11, 200, 30], 3.0);
-    g.setColour(0x26FFFFFF);
-    g.fillRect([22, 12, 196, 1]);
-    g.setColour(0x80000000);
-    g.drawRoundedRectangle([20.5, 11.5, 199, 29], 3.0, 1.0);
-    g.drawImage("logo", [30, 14, 24, 24], 0, 0);
-    g.setColour(T.cardInk);
-    g.setFontWithSpacing(T.BOLD, 13, 0.24);
-    g.drawAlignedText("SWEET MELODY", [58, 13, 156, 16], "left");
-    g.setColour(0xFF3A342B);
-    g.setFontWithSpacing(T.FONT, 9, 0.18);
-    g.drawAlignedText("RESEARCH FACILITY", [58, 28, 156, 11], "left");
-    screwHead(g, 23, 23, 6);
-    screwHead(g, 211, 23, 6);
+    // docs/33 wordmark: a heaven-indigo square mark, SWEET MELODY in white, RESEARCH FACILITY in grey
+    g.setColour(0xFF1E14E6);
+    g.fillRect([22, 14, 24, 24]);
+    g.setColour(Colours.withAlpha(T.accent, 0.35));
+    g.drawRect([21, 13, 26, 26], 1.0);
+    g.setColour(T.txt);
+    g.setFontWithSpacing(T.BOLD, 14, 0.30);
+    g.drawAlignedText("SWEET MELODY", [56, 12, 166, 16], "left");
+    g.setColour(T.faint);
+    g.setFontWithSpacing(T.FONT, 8, 0.24);
+    g.drawAlignedText("RESEARCH FACILITY", [56, 28, 166, 11], "left");
 
     drawPaddle(g, [226, 10, 30, 32], true, hv == "prev");
     drawPaddle(g, [720, 10, 30, 32], false, hv == "next");
@@ -1178,7 +1175,7 @@ Header.setPaintRoutine(function(g)
     g.setColour(T.alu);
     g.fillEllipse([264, 24, 3, 3]);
     g.fillEllipse([709, 24, 3, 3]);
-    g.setGradientFill([hv == "name" ? 0xFFF0E8D2 : T.cardHi, 0, 11, T.card, 0, 41, false]);
+    g.setGradientFill([hv == "name" ? T.s3 : T.cardHi, 0, 11, T.card, 0, 41, false]);
     g.fillRect([265, 11, 446, 30]);
     g.setColour(0x40000000);
     g.fillRect([265, 11, 446, 1]);
@@ -1346,31 +1343,18 @@ inline function drawLamp(g, x, y, d, on, col, glow)
 const var VU_MARKS = [0, -3, -6, -12, -20, -30, -40];
 inline function drawVu(g, x, v, lbl)
 {
-    local top = 42;                                  // 6 px inset inside the 36..268 window
-    local h = 220;
-    local i = 0;
-    local yy = 0.0;
-    g.setGradientFill([T.vuLightTop, 0, 36, T.vuLightBot, 0, 268, false]);
-    g.fillRect([x, 36, 22, 232]);
-    g.setColour(T.vuRed);
-    g.fillRect([x + 18, top, 3, Math.round(h * 3.0 / 40.0)]);
-    g.setFont(T.FONT, 9);
-    for (i = 0; i < VU_MARKS.length; i++)
+    // docs/33 meter: 26 segments of 16 x 7 with 2 px gaps, signal indigo, the top three white
+    local sgi = 0;
+    local lit = Math.round(v * 26.0);
+    for (sgi = 0; sgi < 26; sgi++)
     {
-        yy = top + h * (1.0 - (VU_MARKS[i] + 40.0) / 40.0);
-        g.setColour(T.vuInk);
-        g.fillRect([x + 1, Math.round(yy), 5, 1]);
-        if (i % 2 == 0 || i == 1) g.drawAlignedText("" + Math.round(Math.abs(VU_MARKS[i])), [x + 5, Math.max(top, Math.round(yy) - 5), 14, 10], "left");
+        local sy0 = 266 - (sgi + 1) * 9 + 2;
+        if (sgi < lit) g.setColour(sgi >= 23 ? T.txt : T.accent);
+        else g.setColour(sgi >= 23 ? 0xFF24242A : 0xFF16161D);
+        g.fillRect([x + 3, sy0, 16, 7]);
     }
-    yy = top + h * (1.0 - v);
-    g.setColour(0x40000000);
-    g.fillRect([x, Math.round(yy) + 1, 22, 1]);
-    g.setColour(T.vuNeedle);
-    g.fillRect([x, Math.round(yy) - 1, 22, 2]);
-    g.setColour(0xFF000000);
-    g.drawRect([x, 36, 22, 232], 1.0);
-    g.setColour(T.txt);
-    g.setFontWithSpacing(T.BOLD, 9, 0.1);
+    g.setColour(T.faint);
+    g.setFontWithSpacing(T.MONO, 9, 0.16);
     g.drawAlignedText(lbl, [x, 270, 22, 12], "centred");
 }
 
@@ -1452,26 +1436,25 @@ OutPanel.data.down = false;
 OutPanel.loadImage("{PROJECT_FOLDER}vm_push_red_2x.png", "push");     // 48x96: up, down
 OutPanel.setPaintRoutine(function(g)
 {
-    g.setColour(T.txt);
-    g.setFontWithSpacing(T.BOLD, 9, 0.1);
-    g.drawAlignedText("PREVIEW", [0, 494, 70, 10], "centred");
-    if (this.isImageLoaded("push"))
+    // docs/33: PREVIEW is the one glowing primary control (heaven indigo fill, soft glow)
+    var on = S.mode == 0;
+    var r = [5, 496, 60, 32];
+    if (on)
     {
-        if (S.mode != 0) g.setOpacity(0.45);
-        g.drawImage("push", [23, 506, 24, 24], 0, this.data.down ? 48 : 0);
-        if (S.mode != 0) g.setOpacity(1.0);
-        if (this.data.hot && S.mode == 0)
-        {
-            g.setColour(Colours.withAlpha(T.accent, 0.35));
-            g.drawEllipse([21, 504, 28, 28], 1.2);
-        }
+        g.setColour(Colours.withAlpha(0xFF1E14E6, this.data.hot ? 0.45 : 0.28));
+        g.fillRoundedRectangle([r[0] - 4, r[1] - 4, r[2] + 8, r[3] + 8], 7.0);
     }
-    else
-        drawPush(g, 23, 506, 24, this.data.hot, S.mode == 0);
+    g.setColour(on ? (this.data.down ? 0xFF15109E : (this.data.hot ? 0xFF2A20FF : 0xFF1E14E6)) : T.s2);
+    g.fillRoundedRectangle(r, 4.0);
+    g.setColour(on ? Colours.withAlpha(T.accent, 0.9) : T.lineHi);
+    g.drawRoundedRectangle([r[0] + 0.5, r[1] + 0.5, r[2] - 1, r[3] - 1], 4.0, 1.0);
+    g.setColour(on ? T.txt : T.faint);
+    g.setFontWithSpacing(T.MONO, 9, 0.2);
+    g.drawAlignedText("PREVIEW", r, "centred");
 });
 OutPanel.setMouseCallback(function(event)
 {
-    var inBtn = event.x >= 21 && event.x < 49 && event.y >= 504 && event.y < 532;
+    var inBtn = event.x >= 5 && event.x < 65 && event.y >= 496 && event.y < 528;
     if (event.clicked && inBtn && S.mode == 0) previewCurrent();
     var dn = event.mouseDown && inBtn && S.mode == 0;
     if (dn != this.data.down) { this.data.down = dn; this.repaint(); }
@@ -2575,15 +2558,21 @@ knobLaf.registerFunction("drawRotarySlider", function(g, obj)
         var pcx = pbig ? 32 : 28;
         var pcy = pbig ? 44 : 36;
         var psz = pbig ? 48 : 36;
-        if (knobLaf.isImageLoaded("ptrL")) g.drawImage("ptrL", [pcx - psz / 2, pcy - psz / 2, psz, psz], 0, pfr * 96);
-        else
+        // docs/33 stepped switch: hub, a dot per position, signal-indigo pointer to the chosen one
+        var pa = pdeg / 57.29578;
+        var pk = 0;
+        for (pk = 0; pk < pn; pk++)
         {
-            var pa = pdeg / 57.29578;
-            g.setColour(T.cap);
-            g.fillEllipse([pcx - psz * 0.22, pcy - psz * 0.22, psz * 0.44, psz * 0.44]);
-            g.setColour(T.pointer);
-            g.drawLine(pcx, pcx + Math.sin(pa) * psz * 0.42, pcy, pcy - Math.cos(pa) * psz * 0.42, 3.0);
+            var pka = (-0.5 * (pn - 1) * SWITCH_STEP[obj.id] + pk * SWITCH_STEP[obj.id]) / 57.29578;
+            g.setColour(pk == pix ? T.txt : 0xFF3A3A42);
+            g.fillEllipse([pcx + Math.sin(pka) * psz * 0.46 - 1.5, pcy - Math.cos(pka) * psz * 0.46 - 1.5, 3, 3]);
         }
+        g.setColour(0xFF0E0E12);
+        g.fillEllipse([pcx - psz * 0.30, pcy - psz * 0.30, psz * 0.60, psz * 0.60]);
+        g.setColour(T.lineHi);
+        g.drawEllipse([pcx - psz * 0.30, pcy - psz * 0.30, psz * 0.60, psz * 0.60], 1.0);
+        g.setColour(T.accent);
+        g.drawLine(pcx, pcx + Math.sin(pa) * psz * 0.36, pcy, pcy - Math.cos(pa) * psz * 0.36, 2.4);
         if (obj.hover || obj.clicked)
         {
             g.setColour(Colours.withAlpha(T.accentHi, 0.35));
@@ -2622,74 +2611,33 @@ knobLaf.registerFunction("drawRotarySlider", function(g, obj)
         g.drawAlignedText("" + TGT_COUNT[ti], [w - 14, 0, 14, 12], "right");
     }
 
-    // body: the Blender strip frame (rotation inside one flute / knurl period), else vector
-    var deg = ang * 57.29578;
-    var dSz = k1 ? (w >= 90 ? 72 : (w >= 70 ? 56 : 36)) : (w >= 90 ? 72 : (w >= 70 ? 56 : (w >= 50 ? 40 : 34)));
-    var sImg = k4 ? (dSz >= 56 ? "k4L" : "k4S") : (k1 ? (dSz >= 56 ? "skL" : "skS") : (dSz >= 56 ? "clL" : "clS"));
-    var fH = k1 ? (dSz >= 56 ? 144 : 72) : (dSz >= 56 ? 144 : 80);
-    var per = k1 ? 15.0 : 10.0;
-    var haveImg = knobLaf.isImageLoaded(sImg);
-    if (haveImg)
+    // docs/33 ring knob: 270 degree track #24242A, value arc in signal indigo, white dot at the value,
+    // hub #0E0E12 with the value in mono on the bigger knobs
+    var rr = geo[2] + 4.0;
+    var ra0 = -2.356;
+    var ra = ra0 + 4.712 * v;
+    ARC.clear();
+    ARC.addArc([cx - rr, cy - rr, rr * 2.0, rr * 2.0], ra0, 2.356);
+    g.setColour(0xFF24242A);
+    g.drawPath(ARC, false, 3.0);
+    if (v > 0.002)
     {
-        var fi = k4 ? 0 : Math.round(Math.wrap(deg, per) / per * 16.0) % 16;
-        g.drawImage(sImg, [Math.round(cx - dSz / 2), Math.round(cy - dSz / 2), dSz, dSz], 0, fi * fH);
+        ARC.clear();
+        ARC.addArc([cx - rr, cy - rr, rr * 2.0, rr * 2.0], ra0, ra);
+        g.setColour(hot ? T.accentHi : T.accent);
+        g.drawPath(ARC, false, 3.0);
     }
-    else
+    g.setColour(0xFF0E0E12);
+    g.fillEllipse([cx - rr + 6.0, cy - rr + 6.0, (rr - 6.0) * 2.0, (rr - 6.0) * 2.0]);
+    g.setColour(T.line);
+    g.drawEllipse([cx - rr + 6.0, cy - rr + 6.0, (rr - 6.0) * 2.0, (rr - 6.0) * 2.0], 1.0);
+    g.setColour(0xFFF2F2F2);
+    g.fillEllipse([cx + rr * Math.sin(ra) - 2.6, cy - rr * Math.cos(ra) - 2.6, 5.2, 5.2]);
+    if (w >= 70)
     {
-        g.setColour(0x66000000);                                         // seat shadow
-        g.fillEllipse([cx - R + 1.0, cy - R + 2.0, R * 2.0, R * 2.0]);
-        g.setGradientFill([T.capHi, cx - R * 0.6, cy - R * 0.8, T.cap, cx + R * 0.5, cy + R * 0.9, false]);
-        g.fillEllipse([cx - R, cy - R, R * 2.0, R * 2.0]);
-        g.setColour(0x33FFFFFF);
-        g.drawEllipse([cx - R + 0.5, cy - R + 0.5, R * 2.0 - 1.0, R * 2.0 - 1.0], 1.0);
-    }
-    var lineIn = 0.62;
-    var ink = T.pointer;
-    if (k1)
-    {
-        if (!haveImg)
-        {
-            var cr = R * 0.56;                                            // spun aluminium cap (baked in the strip)
-            g.setGradientFill([0xFFF7F6F2, cx - cr * 0.4, cy - cr * 0.5, T.capRing, cx + cr, cy + cr, true]);
-            g.fillEllipse([cx - cr, cy - cr, cr * 2.0, cr * 2.0]);
-            g.setColour(0x40000000);
-            g.drawEllipse([cx - cr, cy - cr, cr * 2.0, cr * 2.0], 1.0);
-        }
-    }
-    else if (k4)
-    {
-        lineIn = 0.55;                                                    // line on the skirt, outside the cap
-    }
-    else
-    {
-        var cc = capFor(obj.id, obj.text);
-        var cr2 = R * 0.78;
-        g.setColour(0x80000000);                                          // seat ring
-        g.fillEllipse([cx - cr2 - 1.0, cy - cr2 - 1.0, cr2 * 2.0 + 2.0, cr2 * 2.0 + 2.0]);
-        g.setGradientFill([Colours.mix(cc[0], 0xFFFFFFFF, 0.25), cx - cr2 * 0.5, cy - cr2 * 0.6, cc[0], cx + cr2, cy + cr2, true]);
-        g.fillEllipse([cx - cr2, cy - cr2, cr2 * 2.0, cr2 * 2.0]);
-        lineIn = 0.20;
-        ink = cc[1];
-        R = cr2 / 0.92;
-    }
-    // index line (shadow then ink)
-    var sx = Math.sin(ang);
-    var sy = -Math.cos(ang);
-    var r0 = R * lineIn;
-    var r1 = k1 ? R - 1.5 : R * 0.92;
-    g.setColour(0x59000000);
-    g.drawLine(cx + sx * r0 + 0.6, cx + sx * r1 + 0.6, cy + sy * r0 + 0.6, cy + sy * r1 + 0.6, k1 ? 2.2 : 2.0);
-    g.setColour(ink);
-    g.drawLine(cx + sx * r0, cx + sx * r1, cy + sy * r0, cy + sy * r1, k1 ? (w >= 70 ? 2.2 : 1.8) : (k4 ? 2.0 : 1.6));
-    if (k1)
-    {
-        // a dot where the index line meets the cap edge, readable at arm's length
-        var dr = R * 0.56;
-        var dd = w >= 70 ? 3.4 : 2.6;
-        g.setColour(0x66000000);
-        g.fillEllipse([cx + sx * dr - dd / 2 + 0.6, cy + sy * dr - dd / 2 + 0.6, dd, dd]);
-        g.setColour(ink);
-        g.fillEllipse([cx + sx * dr - dd / 2, cy + sy * dr - dd / 2, dd, dd]);
+        g.setColour(T.dim);
+        g.setFontWithSpacing(T.MONO, 9, 0.04);
+        g.drawFittedText(obj.valueAsText, [cx - rr + 8.0, cy - 6.0, (rr - 8.0) * 2.0, 12.0], "centred", 1, 0.6);
     }
     if (hot)
     {
@@ -3410,7 +3358,7 @@ keyLaf.registerFunction("drawWhiteNote", function(g, obj)
     var w = Math.round(a[2]) - 2;
     var h = Math.round(a[3]) - 1;
     var isDown = keyIsDown(obj.noteNumber, obj.down);
-    g.setGradientFill([isDown ? T.ivoryAged : T.ivory, 0, y, isDown ? 0xFFC9C6BB : T.ivoryAged, 0, y + h, false]);
+    g.setColour(isDown ? 0xFF1E14E6 : T.ivory);                       // docs/33: held = heaven indigo
     g.fillRoundedRectangle([x, y, w, h], 2.5);
     if (obj.hover && !isDown)
     {
@@ -3419,8 +3367,8 @@ keyLaf.registerFunction("drawWhiteNote", function(g, obj)
     }
     if (isDown)
     {
-        g.setGradientFill([Colours.withAlpha(T.accent, 0.25), 0, y, Colours.withAlpha(T.accent, 0.0), 0, y + 40, false]);
-        g.fillRect([x, y, w, 40]);
+        g.setGradientFill([Colours.withAlpha(0xFF6E78FF, 0.55), 0, y, Colours.withAlpha(0xFF6E78FF, 0.0), 0, y + 50, false]);
+        g.fillRect([x, y, w, 50]);
     }
     g.setColour(0x33000000);                               // key gap shadow on the right edge
     g.fillRect([x + w - 1, y, 1, h]);
@@ -3428,8 +3376,8 @@ keyLaf.registerFunction("drawWhiteNote", function(g, obj)
     g.fillRect([x, y + h - 3, w, 3]);
     if (!isDown && obj.keyColour != 0)
     {
-        g.setColour(Colours.withAlpha(obj.keyColour, 0.9));          // thin lamp strip, not a stain
-        g.fillRoundedRectangle([x + 4, y + 3, w - 8, 3], 1.5);
+        g.setColour(Colours.withAlpha(obj.keyColour, 0.95));         // docs/33: marks sit low on the key, 5 px
+        g.fillRoundedRectangle([x + 4, y + h - 12, w - 8, 5], 2.0);
     }
     var ll = loopLabel(obj.noteNumber);
     if (ll != "")
@@ -3456,14 +3404,14 @@ keyLaf.registerFunction("drawBlackNote", function(g, obj)
     var by = Math.round(a[1]);
     var bw = Math.round(a[2]);
     var bh = Math.round(a[3]);
-    g.setGradientFill([isDown ? 0xFF2A2622 : 0xFF2B2826, 0, by, T.keyBlack, 0, by + bh, false]);
+    g.setColour(isDown ? 0xFF4D5BFF : T.keyBlack);                    // docs/33: held black key #4D5BFF
     g.fillRoundedRectangle([bx, by - 3, bw, bh + 3], 2.0);
-    g.setColour(isDown ? Colours.withAlpha(T.accent, 0.30) : 0x1AFFFFFF);    // top-lit bevel / held glow
-    g.fillRoundedRectangle([bx + 2, by + bh - (isDown ? 12 : 9), bw - 4, isDown ? 8 : 5], 2.0);
+    g.setColour(isDown ? 0x40FFFFFF : 0x14FFFFFF);
+    g.fillRoundedRectangle([bx + 2, by + bh - 9, bw - 4, 5], 2.0);
     if (!isDown && obj.keyColour != 0)
     {
-        g.setColour(Colours.withAlpha(obj.keyColour, 0.9));
-        g.fillRoundedRectangle([bx + 4, by + 3, bw - 8, 3], 1.5);
+        g.setColour(Colours.withAlpha(obj.keyColour, 0.95));
+        g.fillRoundedRectangle([bx + 3, by + bh - 14, bw - 6, 5], 2.0);
     }
     var bll = loopLabel(obj.noteNumber);
     if (bll != "")

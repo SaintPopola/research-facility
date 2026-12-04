@@ -155,9 +155,9 @@ inline function guideTint(n)
         return Colours.withAlpha(sl == MG.cur ? T.lampGreenGlow : LENS_BLUE, sl == MG.cur ? 0.85 : 0.45);
     }
     local cur = MG.info[MG.cur];
-    if (cur.pcs[0] == pc) return Colours.withAlpha(0xFFE0482C, 0.85);
-    if (cur.pcs.indexOf(pc) >= 0) return Colours.withAlpha(T.lampAmber, 0.7);
-    if (MG.ghost && MG.n > 1 && MG.info[(MG.cur + 1) % MG.n].pcs.indexOf(pc) >= 0) return Colours.withAlpha(LENS_BLUE, 0.55);
+    if (cur.pcs[0] == pc) return 0xFF1E14E6;                                    // docs/33: root = heaven bar
+    if (cur.pcs.indexOf(pc) >= 0) return 0xFF6E78FF;                            // chord tone = signal bar
+    if (MG.ghost && MG.n > 1 && MG.info[(MG.cur + 1) % MG.n].pcs.indexOf(pc) >= 0) return 0xFF7FE7FF;   // next chord = ice
     if ((MG.scaleMask & MEL_BIT[pc]) != 0) return 0x00000000;
     return MG.mode >= 2 ? 0x8C000000 : 0x59000000;
 }
