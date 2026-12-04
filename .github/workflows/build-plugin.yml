@@ -17,6 +17,10 @@ on:
         description: "Build only the macOS standalone app (UI screenshots; skips the plugin jobs)"
         type: boolean
         default: false
+      force_render:
+        description: "Re-render the Signature Bank + loop kits even when the cached bank matches (macOS Universal job)"
+        type: boolean
+        default: false
   workflow_call:      # lets release.yml reuse this exact build + installer job
   push:
     branches: [main]
@@ -36,13 +40,43 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Render Signature Bank samples (deterministic, not stored in git)
+      # The bank render takes ~110 min, so its output is cached (scripts/ci/bank_cache.py): FLAC,
+      # ~4.5 GB, under the 10 GB repo cache budget; restored files are SHA-256 checked against the
+      # render. The key covers the renderers and their imports, recipe/preset data, the committed
+      # generated files and the numpy/scipy/numba versions. QA and the git diff gate run either way.
+      - name: Set up render venv + bank cache key
+        id: bankkey
         run: |
           set -e
           python3 -m venv "$RUNNER_TEMP/sigvenv"
-          "$RUNNER_TEMP/sigvenv/bin/python" -m pip install --quiet numpy scipy numba
+          "$RUNNER_TEMP/sigvenv/bin/python" -m pip install --quiet numpy scipy numba soundfile
+          echo "key=sigbank-${{ runner.os }}-$("$RUNNER_TEMP/sigvenv/bin/python" scripts/ci/bank_cache.py key)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore rendered bank from cache
+        id: bankcache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/sigbank-cache
+          key: ${{ steps.bankkey.outputs.key }}
+          lookup-only: ${{ inputs.force_render == true }}   # forced render: only learn whether the entry exists
+
+      - name: Unpack cached bank (skips the render)
+        if: steps.bankcache.outputs.cache-hit == 'true' && inputs.force_render != true
+        run: |
+          set -e
+          "$RUNNER_TEMP/sigvenv/bin/python" scripts/ci/bank_cache.py unpack "$RUNNER_TEMP/sigbank-cache" --delete
+          rm -rf "$RUNNER_TEMP/sigbank-cache"
+
+      - name: Render Signature Bank samples (deterministic, not stored in git)
+        if: steps.bankcache.outputs.cache-hit != 'true' || inputs.force_render == true
+        run: |
+          set -e
           "$RUNNER_TEMP/sigvenv/bin/python" scripts/build_signature_bank.py
           "$RUNNER_TEMP/sigvenv/bin/python" scripts/build_loop_lines.py
+
+      - name: Check rendered bank (QA + committed data gate)
+        run: |
+          set -e
           "$RUNNER_TEMP/sigvenv/bin/python" scripts/ci/check_render_qa.py   # no onset steps, seam clicks or loop dips
           "$RUNNER_TEMP/sigvenv/bin/python" scripts/ci/check_flagship_dsp.py   # docs/27 ladder physics, L-lock, alias floor
           "$RUNNER_TEMP/sigvenv/bin/python" scripts/ci/check_flagship_qa.py    # docs/27 bar on every flagship preset
@@ -53,6 +87,27 @@ jobs:
           git diff --exit-code -- hise_project/ResearchFacility/Scripts/FactoryBank.js hise_project/ResearchFacility/Scripts/DeepParams.js hise_project/ResearchFacility/Scripts/LoopBank.js hise_project/ResearchFacility/SampleMaps \
             || { echo "ERROR: generated bank data differs from the committed files"; exit 1; }
           ls hise_project/ResearchFacility/Samples/SIG_*.wav | wc -l
+
+      # saved as soon as the bank passes its checks, so a later HISE/Xcode failure keeps the render
+      - name: Pack rendered bank for the cache
+        if: steps.bankcache.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          "$RUNNER_TEMP/sigvenv/bin/python" scripts/ci/bank_cache.py pack "$RUNNER_TEMP/sigbank-cache"
+          du -sh "$RUNNER_TEMP/sigbank-cache"
+
+      - name: Save rendered bank to cache
+        if: steps.bankcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/sigbank-cache
+          key: ${{ steps.bankkey.outputs.key }}
+
+      - name: Free the bank cache copy
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/sigbank-cache"
+          df -h "$GITHUB_WORKSPACE" | tail -1
 
       - name: Select Xcode 16.2
         # macos-15 default is Xcode 16.4; 16.3+ ships a libc++ without the generic
