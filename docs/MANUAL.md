@@ -54,7 +54,7 @@ keyboard reads `NO.` plus the commit the build came from (`dev` for a local buil
 
 1. Create a MIDI track and drop Sweet Melody on it.
 2. It opens on the PLAY page with the sound **Drowned Tines** loaded (never an empty patch).
-3. Press the red **PREVIEW** push in the OUTPUT column (or click the sound name in the header). You hear a
+3. Press the indigo **PREVIEW** button in the OUTPUT column (or click the sound name in the header). You hear a
    short phrase shaped for the sound's category, at Live's tempo.
    Preview notes are never recorded.
 4. Arm the track and play your MIDI keyboard, or Live's computer keyboard (section 4).
@@ -126,7 +126,7 @@ the track and record. With a MIDI controller, MAC KEYS does not matter.
 
 - Any channel plays (channel 16 is shared with the on-screen piano). In Live, arm or monitor the track that
   holds Sweet Melody; in the standalone app every MIDI input is switched on at start.
-- The green **MIDI** lamp at the top of the OUTPUT column flashes for every note or controller that reaches
+- The **MIDI** lamp at the top of the OUTPUT column flashes for every note or controller that reaches
   the plugin, and the label under it names the last one for 2 s: a note (`C3`), `CC74`, `BEND`, `PRESS`
   (aftertouch) or `PEDAL` (sustain). If it stays dark while you play, the MIDI is not reaching the plugin:
   check Live's MIDI From and the track's arm or monitor.
@@ -204,11 +204,31 @@ COMPARE snapshots and UNDO live only while the plugin is open; they are not save
 
 ### The STAGE
 
-The STAGE (above the macros) is a visualiser driven by the real output: spectrum, scope and a light show.
+The STAGE (above the macros) is a visualiser driven by the real output: the spectrum, the waveform, the
+level and the kick drum it hears, the keys you hold and the chord (the GUIDE chord when a KEY MODE is on).
+It has 16 visuals:
 
-- **STAGE / SHOW >** cycles the show level: HOUSE, CHILL, SHOW, RAVE (saved with the Set). Flashes are
-  limited to three per second.
-- The scope inset (**SCOPE / CLICK FOR XY**) switches to an XY stereo view (**XY / WIDTH**).
+| # | Visual | # | Visual |
+|---|---|---|---|
+| 01 | PARTICLE FIELD | 09 | KALEIDO |
+| 02 | SPECTRUM TERRAIN | 10 | HYPERSPACE |
+| 03 | HOLO CORE | 11 | NOTE RAIN |
+| 04 | HUD SCOPES | 12 | SKYLINE |
+| 05 | WARP GRID | 13 | HEX TUNNEL |
+| 06 | AURORA | 14 | STRING HARP |
+| 07 | NOTE ORBITS | 15 | BLOOM |
+| 08 | RIDGELINES | 16 | HALFTONE |
+
+- The plugin always opens on 01 PARTICLE FIELD in indigo.
+- **RANDOM** (top left, on by default): every sound or loop kit you load picks a visual that suits it (bass
+  sounds get the terrain, skyline or warp family; keys and pads the particles, aurora or orbits family;
+  dubstep, riddim and drum and bass kits the bass family) and one of four accent colours. A Set you reopen
+  starts on 01 again.
+- **< >** step through all 16 by hand. Click the coloured dot to change the accent. With RANDOM off the
+  visual you chose stays.
+- Top right: MAC KEYS, then the host tempo, the GUIDE key, the chord being played and LIVE (lit while
+  Live plays). Bottom left: the sound's name, description and tags for 5 s after you load it.
+- With nothing playing the stage shows a still frame (STANDBY).
 - Click or drag across the stage to strum the loaded sound: a minor pentatonic over five octaves from C1,
   louder higher up. PLAY page only.
 
@@ -267,9 +287,9 @@ The MELODY key in the header opens two tabs, GUIDE and CREATE. KEY and SCALE at 
   `A C E G`). Click a card to edit it; it also becomes the chord sounding now. Under CHORD pick the degree
   (named for the scale) and its colour: TRIAD, 7TH, SUS2, SUS4 or ADD9. The preset stepper loads a genre
   progression with its scale; SLOTS sets how many cards play; CLEAR starts again.
-- **KEY MODE** (top right): OFF; GUIDE lights the piano: red is the chord root, amber the other chord tones,
-  plain keys are in the scale, dark keys are outside it, blue shows the next chord on the last beat before it
-  changes. SCALE also moves every note you play to the nearest scale note; CHORD moves it to the nearest note
+- **KEY MODE** (top right): OFF; GUIDE marks the piano with a bar low on each key: deep indigo is the chord
+  root, lighter indigo the other chord tones, ice blue the next chord on the last beat before it changes;
+  plain keys are in the scale, dimmed keys are outside it. SCALE also moves every note you play to the nearest scale note; CHORD moves it to the nearest note
   of the chord that is sounding (a tie goes down). KEY MODE works on PLAY, SHAPE, MOD and MELODY, not in
   LOOPS or SAMPLES.
 - **Which chord sounds:** while Live plays, BAR changes chord every bar and HALF every half bar, counted
@@ -523,8 +543,8 @@ Ranges are as printed or as set in the code. "%" knobs run 0 to 100%.
 | < / > paddles | Previous / next sound in the list (PLAY, SHAPE, MOD), kit (LOOPS) or result (SAMPLES) |
 | Patch card (name) | Click: PREVIEW the sound (PLAY, SHAPE, MOD), play the selected result (SAMPLES). Shows position, BPM (LOOPS) or result number |
 | Heart stamp | Favourite the sound (PLAY, SHAPE, MOD) or the selected sample (SAMPLES); hidden in LOOPS |
-| PLAY, SHAPE, MOD, LOOPS, SAMPLES, MELODY | Page keys; the lit lamp shows the current page |
-| ON lamp, L / R VU meters | Lit while the engine runs; output level, -40 to 0 dBFS |
+| PLAY, SHAPE, MOD, LOOPS, SAMPLES, MELODY | Page tabs; the current page is white with an indigo bar |
+| ON lamp, L / R meters | Lit while the engine runs; output level, -40 to 0 dBFS in 26 segments (the top three white) |
 | MIDI lamp | Flashes for every note or controller from Live or a controller (not the on-screen piano); the label shows the last one |
 | VOICES, CPU % | Sounding voices; plugin CPU use |
 | PEAK lamp | Lights for about 0.6 s when the output passes about -0.3 dBFS |
@@ -548,9 +568,11 @@ Ranges are as printed or as set in the code. "%" knobs run 0 to 100%.
 
 | Control | What it does |
 |---|---|
-| STAGE / <level> > | Show level: HOUSE, CHILL, SHOW, RAVE |
+| < >, number and name | Step through the 16 visuals |
+| Coloured dot | Next accent colour: indigo, ice, violet, white |
+| RANDOM | A new visual and accent for every sound or kit you load (on by default) |
 | MAC KEYS: OFF / MAC KEYS: PREVIEW | Computer keyboard to Live, or to the plugin (section 4) |
-| SCOPE / CLICK FOR XY | Toggle scope and XY / WIDTH view |
+| BPM, KEY, CHORD, LIVE | Host tempo, GUIDE key, the chord being played, lit while Live plays |
 | Stage area | Click or drag to strum (PLAY only) |
 
 ### PLAY page
