@@ -2066,11 +2066,10 @@ inline function captureRow()
     }
 }
 
-inline function buildSpectrum()
+// the smoothed spectrum (SY) and its ceiling, without the old paths: what the stage visuals read
+inline function specY()
 {
     local i = 0;
-    local px = 0.0;
-    local py = 0.0;
     local mx = -200.0;
     specBins();
     for (i = 0; i < NPT; i++)
@@ -2089,6 +2088,14 @@ inline function buildSpectrum()
         if (SY[i] >= PKV[i]) { PKV[i] = SY[i]; PKT[i] = F.t; }
         else if (F.t - PKT[i] > 1.0) PKV[i] = Math.max(0.0, PKV[i] - 0.007);
     }
+}
+
+inline function buildSpectrum()
+{
+    local i = 0;
+    local px = 0.0;
+    local py = 0.0;
+    specY();
     LIVE.clear(); FILL.clear(); HOTS.clear(); PEAK.clear();
     for (i = 0; i < NPT; i++)
     {
@@ -2437,203 +2444,12 @@ for (ci = 0; ci < 3; ci++)
     DOT_B.push(dp.getBounds(1.0));
 }
 
+include("StageVisuals.js");      // docs/33 5b: 16 visuals; the concert STAGE (docs/18b) is no longer drawn
+
 Visualiser.setPaintRoutine(function(g)
 {
-    var k = 0;
-    var j = 0;
-    var lk = VD.lk;
-    var wc = VD.wc;
-    var lum = 0.55 + 0.30 * F.lvl + 0.15 * STG.flash;
-
-    // L0 plate
-    g.drawImage("stage", [0, 0, VIS_W, VIS_H], 0, 0);
-    // L1 LED wall: bleed halo, content, pixel mesh
-    if (STG.full) g.drawDropShadow(WALL, Colours.withAlpha(wc, 0.08 + 0.16 * F.low), 14 + Math.round(14.0 * F.low));
-    if (lk.wall == "orb")
-    {
-        g.setOpacity(0.22 + 0.6 * Math.max(S.lvlL, S.lvlR));
-        g.drawImage("orb", [296, 56, 128, 128], 0, S.orbFrame * 256);
-        g.setOpacity(1.0);
-    }
-    g.setColour(Colours.withAlpha(wc, lum * (lk.wall == "orb" ? 0.45 : 0.80)));
-    g.fillPath(BARS, false);
-    g.setColour(Colours.withAlpha(Colours.mix(wc, 0xFFFFFFFF, 0.55), lum));
-    g.fillPath(BTOP, false);
-    g.drawImage("mesh", WALL, 0, 0);
-    // L2 measurement on the wall (cyan, never scaled by TRIP)
-    var gf = [100.0, 1000.0, 10000.0];
-    var gl = ["100", "1k", "10k"];
-    for (k = 0; k < 3; k++)
-    {
-        var gx = SX0 + SW * Math.log(gf[k] / 20.0) / Math.log(1000.0);
-        g.setColour(T.glassLine);
-        g.fillRect([gx, SY0, 1, SH]);
-        g.setColour(T.glassDim);
-        g.setFont(T.FONT, 8);
-        g.drawAlignedText(gl[k], [gx + 3, SY0 + 2, 30, 10], "left");
-    }
-    g.setColour(Colours.withAlpha(T.glow, 0.07 * (0.6 + 0.4 * F.lvl)));
-    g.drawPath(LIVE, false, 7.0);
-    g.setColour(Colours.withAlpha(T.glow, 0.20 * (0.6 + 0.4 * F.lvl)));
-    g.drawPath(LIVE, false, 3.5);
-    g.setColour(Colours.withAlpha(T.glow, 0.95));
-    g.drawPath(LIVE, false, 1.6);
-    g.setColour(Colours.withAlpha(T.glowCore, 0.8));
-    g.drawPath(HOTS, false, 0.9);
-    g.setColour(Colours.withAlpha(T.glassDim, 0.6));
-    g.drawPath(PEAK, false, 1.0);
-    // L3 air
-    if (STG.full)
-    {
-        g.setColour(Colours.withAlpha(wc, 0.03 + 0.05 * STG.haze));
-        g.fillEllipse([camX(60.0, 0.3), camY(8.0, 0.3), 600, 120]);
-    }
-    // L4 truss + blinders
-    g.setColour(0xFF2A3139);
-    g.drawPath(TRUSS, placeArea(TRUSS_B, K_TRUSS, 0.0), 1.0);
-    // L5 beams
-    for (k = 0; k < 2; k++)
-    {
-        var bc = k == 0 ? VD.ca : VD.cb;
-        g.setColour(Colours.withAlpha(bc, 0.05 + 0.07 * STG.haze));
-        g.fillPath(BEAM_HF[k], false);
-        g.setColour(Colours.withAlpha(bc, 0.09 + 0.10 * STG.haze));
-        g.fillPath(BEAM_HN[k], false);
-        g.setColour(Colours.withAlpha(Colours.mix(bc, 0xFFFFFFFF, 0.4), 0.55));
-        g.drawPath(BEAM_C[k], false, 1.4);
-    }
-    var bl = STG.flash * lk.blind * STG.trip;
-    if (bl > 0.03)
-    {
-        for (k = 0; k < 4; k++)
-        {
-            var lx = camX(LAMP_X[k], K_TRUSS);
-            var ly = camY(36.0, K_TRUSS);
-            g.setColour(Colours.withAlpha(0xFFFFF1D6, 0.12 * bl));
-            g.fillEllipse([lx - 14, ly - 14, 28, 28]);
-            g.setColour(Colours.withAlpha(0xFFFFF1D6, 0.35 * bl));
-            g.fillEllipse([lx - 7, ly - 7, 14, 14]);
-            g.setColour(Colours.withAlpha(0xFFFFFFFF, 0.9 * bl));
-            g.fillEllipse([lx - 3, ly - 3, 6, 6]);
-        }
-    }
-    // L7 deck: CO2, booth, fascia, floor shockwave, sparks
-    if (STG.co2A > 0.01)
-    {
-        g.setColour(Colours.withAlpha(T.onGlass, 0.18 * STG.co2A));
-        g.fillPath(CO2, false);
-        g.setColour(Colours.withAlpha(0xFFFFFFFF, 0.35 * STG.co2A));
-        g.fillPath(CO2C, false);
-    }
-    g.setColour(0xFF07090B);
-    g.fillPath(BOOTH, placeArea(BOOTH_B, K_DECK, 0.0));
-    g.setColour(Colours.withAlpha(wc, 0.45 + 0.45 * F.lvl));
-    g.fillPath(FASCIA, placeArea(FASCIA_B, K_DECK, 0.0));
-    for (k = 0; k < 4; k++)
-    {
-        var ra = F.t - RINGS[k][0];
-        if (ra >= 0.0 && ra < 0.7)
-        {
-            var rr = (26.0 + ra * 330.0) * (0.8 + 0.4 * MACROS[1].getValue());
-            g.setColour(Colours.withAlpha(wc, (1.0 - ra / 0.7) * 0.45 * RINGS[k][1]));
-            g.drawEllipse([camX(VPX, K_DECK) - rr, camY(210.0, K_DECK) - 0.18 * rr, 2.0 * rr, 0.36 * rr], 1.5 + 2.0 * (1.0 - ra / 0.7));
-        }
-    }
-    for (k = 0; k < NP; k++)
-    {
-        var life = PL[k];
-        if (life > 0.0)
-        {
-            var sz = PS[k] * (0.6 + 0.4 * life);
-            g.setColour(Colours.withAlpha(wc, life * 0.85));
-            g.fillEllipse([PX[k] - sz * 0.5, PY[k] - sz * 0.5, sz, sz]);
-        }
-    }
-    // L8 crowd: back to front, hands by section, wall rim light, phones
-    for (k = 0; k < 3; k++)
-    {
-        var cdy = CROWD_DY[k];
-        var ck = CROWD_K[k];
-        g.setColour(k == 0 ? 0xFF0C0F13 : (k == 1 ? 0xFF080A0D : 0xFF040506));
-        g.fillPath(CROWD_P[k], placeArea(CROWD_B[k], ck, cdy));
-        if (STG.hands > 0.15) g.fillPath(HAND_P[k][0], placeArea(HAND_B[k][0], ck, cdy));
-        if (STG.hands > 0.45) g.fillPath(HAND_P[k][1], placeArea(HAND_B[k][1], ck, cdy));
-        if (STG.hands > 0.80) g.fillPath(HAND_P[k][2], placeArea(HAND_B[k][2], ck, cdy));
-        if (k == 0)
-        {
-            if (STG.full)
-            {
-                g.setColour(Colours.withAlpha(wc, 0.35 * lum));
-                g.drawPath(CROWD_P[0], placeArea(CROWD_B[0], ck, cdy), 1.0);
-            }
-            for (j = 0; j < 3; j++)
-            {
-                var tw = 0.5 + 0.5 * Math.cos(2.0 * Math.PI * (STG.beat + j / 3.0));
-                g.setColour(Colours.withAlpha(0xFFF4F7FF, (0.2 + 0.6 * F.lvl * tw) * (1.0 - 0.6 * STG.hands)));
-                g.fillPath(DOT_P[j], placeArea(DOT_B[j], ck, cdy));
-            }
-        }
-    }
-    // L10 the one DROP strobe
-    if (STG.strobe > 0.02)
-    {
-        g.setColour(Colours.withAlpha(lk.sc, 0.5 * STG.strobe));
-        g.fillRoundedRectangle([0, 0, VIS_W, VIS_H], 6.0);
-    }
-    // L11 HUD
-    g.setColour(T.bevelDark);
-    g.drawRoundedRectangle([0.5, 0.5, VIS_W - 1, VIS_H - 1], 6.0, 1.0);
-    g.setColour(T.glassDim);
-    g.setFontWithSpacing(T.FONT, 9, 0.18);
-    g.setColour(T.glassLine);
-    g.drawRoundedRectangle([12.5, 10.5, 124, 21], 10.0, 1.0);                          // a visible stepper
-    g.setColour(T.glassDim);
-    g.drawAlignedText("STAGE  /  " + TRIP_NM[STG.tripI] + "  >", [22, 14, 112, 14], "left");   // click cycles the show level
-    g.drawAlignedText(S.macKeys ? "PREVIEW ONLY, LIVE DOES NOT RECORD THESE   " + qwertyRange() + "  VEL " + S.macVel + "   [ ]  1-5"
-                                : "KEYS GO TO LIVE (RECORDS)", [130, 14, 462, 14], "right");
-    drawCapPill(g, [600, 10, 112, 22], S.macKeys ? "MAC KEYS: PREVIEW" : "MAC KEYS: OFF", S.macKeys, Visualiser.data.hoverMac);
-    if (S.lastNote >= 0)
-    {
-        g.setColour(T.onGlass);
-        g.drawAlignedText(Engine.getMidiNoteName(S.lastNote) + "   VEL " + S.lastVel, [140, 14, 150, 14], "left");
-    }
-    // FOH monitor: the scope inset
-    g.setColour(Colours.withAlpha(T.glass, 0.92));
-    g.fillRoundedRectangle([16, 210, 180, 66], 6.0);
-    g.setColour(T.glassLine);
-    g.fillRect([18, 243, 176, 1]);
-    for (k = 2; k >= 0; k--)
-    {
-        var sa = k == 0 ? 0.95 : (k == 1 ? 0.35 : 0.15);
-        g.setColour(Colours.withAlpha(T.glow, sa));
-        g.drawPath(SCOPE_P[(sHead + 3 - k) % 3], false, k == 0 ? 1.4 : 1.0);
-    }
-    g.setColour(T.glassDim);
-    g.setFontWithSpacing(T.FONT, 8, 0.18);
-    g.drawAlignedText(F.xy ? "XY  /  WIDTH" : "SCOPE  /  CLICK FOR XY", [22, 212, 170, 12], "left");
-    // lower third: fades 5 s after a preset load, back on hover or idle
-    var p = FACTORY_BANK[S.cur];
-    var lkit = LOOP_KITS[S.kit];
-    if (STG.descA > 0.02)
-    {
-        g.setColour(Colours.withAlpha(T.onGlass, STG.descA));
-        g.setFont(T.FONT, 11);
-        g.drawAlignedText(S.mode == 1 ? (lkit.name + " loop kit: 16 original loops at " + lkit.bpm + " BPM in " + lkit.key + ".") : p.desc, [210, 238, 460, 16], "left");
-        g.setColour(Colours.withAlpha(VD.tint, STG.descA));
-        g.setFontWithSpacing(T.FONT, 9, 0.1);
-        g.drawAlignedText(S.mode == 1 ? "KEYS C3  /  BASS E3  /  PLUCK G#3  /  AIR C4" : VD.scene + "   " + p.tags.join("  /  ").toUpperCase(), [210, 258, 460, 14], "left");
-    }
-    // (preview and output meters live in the OUTPUT column, docs/28)
-    // COVER: the stage at rest, the sound's name on the wall
-    if (S.quiet > 60 && S.lastNote < 0)
-    {
-        g.setColour(Colours.withAlpha(wc, 0.85));
-        g.setFontWithSpacing(T.BOLD, 22, 0.14);
-        g.drawAlignedText((S.mode == 1 ? lkit.name : p.name).toUpperCase(), [SX0, SY0 + 44, SW, 30], "centred");
-        g.setColour(Colours.withAlpha(T.onGlass, 0.45));
-        g.setFontWithSpacing(T.FONT, 11, 0.16);
-        g.drawAlignedText(S.mode == 1 ? "PLAY A LANE KEY  /  LATCH HOLDS A LOOP" : "PLAY A KEY  /  CLICK THE CROWD TO STRUM  /  PRESS PREVIEW", [SX0, SY0 + 84, SW, 20], "centred");
-    }
+    visPaint(g, VIS_W, VIS_H);
+    visOverlay(g, VIS_W, VIS_H);
 });
 
 inline function strumAt(x, y)
@@ -2655,41 +2471,25 @@ inline function strumAt(x, y)
 Visualiser.setMouseCallback(function(event)
 {
     if (isDefined(event.hover)) this.data.hover = event.hover;      // the lower third returns on hover
-    if (event.clicked && event.x >= 16 && event.x < 136 && event.y >= 8 && event.y < 32)
-    {
-        STG.tripI = (STG.tripI + 1) % 4;                              // HOUSE / CHILL / SHOW / RAVE
-        STG.trip = TRIP_LV[STG.tripI];
-        TripKey.setValue("" + STG.tripI);
-        refocusKeys();
-        this.repaint();
-        return;
-    }
-    if (event.clicked && event.x >= 16 && event.x < 196 && event.y >= 210 && event.y < 276)
-    {
-        F.xy = !F.xy;
-        refocusKeys();
-        return;
-    }
+    var vh = visHit(event.x, event.y);
+    if (vh != this.data.vhover) { this.data.vhover = vh; this.repaint(); }
     if (event.mouseUp) refocusKeys();
-    var inPlay = false;                                  // PREVIEW moved to the OUTPUT column
     var inMac = event.x >= 600 && event.x < 712 && event.y >= 8 && event.y < 34;
     if (inMac != this.data.hoverMac) { this.data.hoverMac = inMac; this.repaint(); }
-    if (event.clicked && inMac) { applyMacKeys(!S.macKeys, true); return; }
-    if (inPlay != this.data.hoverPlay)
-    {
-        this.data.hoverPlay = inPlay;
-    }
     if (event.clicked)
     {
-        if (inPlay) { if (S.mode == 0) previewCurrent(); return; }
-        if (S.mode == 0 && event.x < 672 && event.y > 36)
+        if (inMac) { applyMacKeys(!S.macKeys, true); return; }
+        if (vh == "vprev" || vh == "vnext") { visSetMode(VZ.mode + (vh == "vnext" ? 1 : -1)); this.repaint(); return; }
+        if (vh == "vacc") { VZ.acc = VIS_ACCENTS[(VIS_ACCENTS.indexOf(VZ.acc) + 1) % VIS_ACCENTS.length]; this.repaint(); return; }
+        if (vh == "vrand") { VZ.random = !VZ.random; this.repaint(); return; }
+        if (S.mode == 0 && event.x < 672 && event.y > 40)
         {
             S.strumNote = -1;
             strumAt(event.x, event.y);
         }
         return;
     }
-    if (S.mode == 0 && event.drag && event.mouseDownY > 36 && event.mouseDownX < 672)
+    if (S.mode == 0 && event.drag && event.mouseDownY > 40 && event.mouseDownX < 672)
     {
         strumAt(event.x, event.y);
     }
@@ -5091,6 +4891,7 @@ inline function loadPreset(idx)
     applyRelease(p.rel);
     syncProxies();
     scrollToCurrent();
+    if (S.uiReady) visPick(visPoolForPreset(p));        // docs/33 5b: a new visual per sound (opens on 01)
     refreshAll();
 }
 
@@ -5201,6 +5002,7 @@ inline function loadKit(i)
     S.loopQ = -1;
     S.loopQBase = -1;
     applyFeel();
+    if (S.uiReady && !VZ.hold) visPick(visPoolForKit(kit));
     refreshAll();
 }
 
@@ -5372,9 +5174,11 @@ ModeKey.setControlCallback(onModeKey);
 
 inline function onKitKey(component, value)
 {
-    if (("" + value) == "" || ("" + value) == "0") { loadKit(0); return; }   // fresh instance
+    VZ.hold = true;                                       // a Set restoring its kit keeps the visual
+    if (("" + value) == "" || ("" + value) == "0") { loadKit(0); VZ.hold = false; return; }   // fresh instance
     local k = findKit(value);
     if (k >= 0) loadKit(k);
+    VZ.hold = false;
 }
 KitKey.setControlCallback(onKitKey);
 
@@ -5478,9 +5282,8 @@ Visualiser.setTimerCallback(function()
     if (visOn && (loud || anyP || F.lvl > 0.01 || (S.tick % 5 == 0)))
     {
         updateFeatures();
-        buildSpectrum();
-        buildScope();
-        updateStage();
+        specY();
+        visBuild(VIS_W, VIS_H);
         this.repaint();
         if (S.mode == 0 && (MACROS[2].getValue() > 0.01 || MACROS[7].getValue() > 0.01)) MacroCard.repaint();
     }
@@ -5772,6 +5575,16 @@ inline function selfTest()
     MG.key = mgWas[0]; MG.scale = mgWas[1]; MG.n = mgWas[2]; MG.mode = mgWas[3]; MG.cur = mgWas[4]; MG.sel = mgWas[5];
     melPublish();
     MelodyKey.setValue("");
+    // docs/33 5b: all 16 visuals build frames (paint itself needs a window), opens on 01 PARTICLE FIELD
+    if (VZ.mode != 0 || VZ.acc != 0xFF6E78FF || !VZ.random) { ok = false; Console.print("RF selftest visual default " + VZ.mode); }
+    local vst = visSelfTest();
+    if (vst == "") ok = false;
+    else Console.print("RF selftest visuals cmds/paths " + vst);
+    if (visPoolForKit({"tags": ["dubstep", "140-bpm"]}).indexOf(1) < 0 || visPoolForPreset({"cat": "keys"}).indexOf(0) < 0) { ok = false; Console.print("RF selftest visual pools"); }
+    visPick([3, 4]);
+    if (VZ.mode != 3 && VZ.mode != 4) { ok = false; Console.print("RF selftest visual pick " + VZ.mode); }
+    visSetMode(0);
+    VZ.acc = 0xFF6E78FF;
     // docs/32 E5: the HiseScript melody port gives the Python reference's notes on every parity case
     local mgBad = mgParity();
     if (mgBad > 0) { ok = false; Console.print("RF selftest melody parity: " + mgBad + " of " + MELODY_PARITY.length + " cases differ"); }
@@ -5817,6 +5630,8 @@ function onNoteOn()
     var n = Message.getNoteNumber();
     var v = Message.getVelocity();
     if (Message.getChannel() != 16) midiSeen(Engine.getMidiNoteName(n));
+    VZ.noteSeq = VZ.noteSeq + 1;                 // stage visuals: sparks, orbits, chord circle
+    VZ.mel = n;
     HELD[n] = v;
     S.lastNote = n;
     S.lastVel = v;
